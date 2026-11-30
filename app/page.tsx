@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { BookingForm, Arrow } from "./components/booking-form";
 import { Clip, Reveal, Scene, SmoothScroll } from "./components/motion";
+import { SiteHeader } from "./components/site-header";
 import {
   EMAIL,
   INSTAGRAM,
@@ -34,6 +35,7 @@ export default function Home() {
     <>
       <SmoothScroll />
       <Intro />
+      <SiteHeader phone={PHONE_DISPLAY} phoneHref={PHONE_TEL} />
       <main>
         <Hero />
         <About />
@@ -71,18 +73,20 @@ function Intro() {
 
 /* ---------- Hero ---------- */
 
-function HeroTitle({ hidden = false }: { hidden?: boolean }) {
+function HeroTitle() {
   return (
-    <div className="hero-title" aria-hidden={hidden || undefined}>
-      <h1 className="hero-h1" aria-label={hidden ? undefined : "AngelB Studio"}>
-        <span className="hero-word" aria-hidden>
-          <Letters text="AngelB" />
-        </span>
-        <span className="hero-word" aria-hidden>
-          <Letters text="Studio" from={6} />
-        </span>
-      </h1>
-      <p className="hero-sub label">Braids · Lashes · Makeup</p>
+    <div className="hero-title">
+      <div className="hero-title-inner">
+        <h1 className="hero-h1" aria-label="AngelB Studio">
+          <span className="hero-word" aria-hidden>
+            <Letters text="AngelB" />
+          </span>
+          <span className="hero-word" aria-hidden>
+            <Letters text="Studio" from={6} />
+          </span>
+        </h1>
+        <p className="hero-sub label">Braids · Lashes · Makeup</p>
+      </div>
     </div>
   );
 }
@@ -94,33 +98,9 @@ function Hero() {
         <div className="hero-camel">
           <div />
         </div>
-        {["16vw", "50vw", "84vw"].map((left, i) => (
-          <span key={left} className="hero-rule hidden md:block" style={v({ left, "--i": i })} />
-        ))}
         <span className="hero-ghost hidden md:block" aria-hidden>
           Beauty
         </span>
-
-        {/* Top bar */}
-        <header className="absolute inset-x-0 top-0 z-20 flex h-24 items-center justify-between px-6 md:px-[6vw]">
-          <a href="#top" className="hero-in flex items-center gap-3" style={v({ "--i": 0 })}>
-            <Image src="/media/logo.webp" alt="AngelB Beauty Studio" width={44} height={44} className="size-11 rounded-full" priority />
-          </a>
-          <nav aria-label="Main" className="hero-in hidden gap-10 text-[15px] md:flex" style={v({ "--i": 1 })}>
-            {[
-              ["Services", "#services"],
-              ["Prices", "#prices"],
-              ["Book", "#book"],
-            ].map(([label, href]) => (
-              <a key={href} href={href} className="relative after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-soft hover:after:scale-x-100">
-                {label}
-              </a>
-            ))}
-          </nav>
-          <a href={PHONE_TEL} className="hero-in text-[15px] tabular-nums" style={v({ "--i": 2 })}>
-            {PHONE_DISPLAY}
-          </a>
-        </header>
 
         {/* Side notes, like the reference's date and credit */}
         <p
@@ -140,14 +120,14 @@ function Hero() {
 
         <HeroTitle />
         <div className="hero-figure">
-          <Clip
-            id="7VBMQQEGTD8ZSV37E8ZBRHZGC9"
-            label="Angel, owner of AngelB Beauty Studio"
-            zoom={1.64}
-            position="center 45%"
+          <Image
+            src="/media/angel.png"
+            alt="Angel, owner of AngelB Beauty Studio, in a leopard print suit"
+            width={664}
+            height={1598}
+            sizes="(min-width: 768px) 37svh, 24svh"
             priority
           />
-          <HeroTitle hidden />
         </div>
 
         <div className="hero-shade" />
@@ -175,10 +155,7 @@ function About() {
         </span>
 
         <div className="relative">
-          <p className="r label text-ash" style={v({ "--i": 0 })}>
-            A few words from Angel
-          </p>
-          <h2 className="caps mt-6 text-[clamp(44px,5.6vw,88px)]">
+          <h2 className="caps text-[clamp(44px,5.6vw,88px)]">
             {["Look good.", "Feel good.", "Be you."].map((line, i) => (
               <span key={line} className="r-line">
                 <span style={v({ "--i": i + 1 })}>{line}</span>
@@ -228,9 +205,9 @@ function Marquee() {
   const words = ["Braiding", "Makeup", "3D lashes", "Wig installs", "Silk press", "Facials", "Relaxers"];
   const row = (
     <span className="flex shrink-0 items-center">
-      {words.map((w, i) => (
+      {words.map((w) => (
         <span key={w} className="flex items-center">
-          <span className={`caps px-8 text-[clamp(48px,7vw,112px)] ${i % 2 ? "hollow" : ""}`}>{w}</span>
+          <span className="caps px-8 text-[clamp(48px,7vw,112px)]">{w}</span>
           <span className="size-3 rounded-full bg-camel-deep" />
         </span>
       ))}
@@ -254,8 +231,7 @@ function Services() {
       <div className="svc-frame">
         <div className="svc-track">
           <div className="flex w-[80vw] flex-none flex-col justify-center md:w-[30vw]">
-            <p className="label text-ash">Services · 01 — 05</p>
-            <h2 className="caps mt-6 text-[clamp(56px,7vw,120px)]">
+            <h2 className="caps text-[clamp(56px,7vw,120px)]">
               What
               <br />
               Angel
@@ -264,9 +240,6 @@ function Services() {
             </h2>
             <p className="mt-8 max-w-sm text-[17px] leading-[1.7] text-ash">
               Every service starts with a consultation and ends with aftercare guidance.
-            </p>
-            <p className="label mt-10 flex items-center gap-4 text-char">
-              Keep scrolling <span className="block h-px w-16 bg-char" />
             </p>
           </div>
 
@@ -293,10 +266,6 @@ function Services() {
             </a>
           ))}
           <div className="w-[6vw] flex-none" />
-        </div>
-
-        <div className="absolute inset-x-6 bottom-8 h-px bg-char/10 md:inset-x-[6vw]">
-          <div className="svc-progress h-px bg-char" />
         </div>
       </div>
     </Scene>
@@ -333,7 +302,7 @@ function Prices() {
           <p className="label text-ash">The menu</p>
           <h2 className="caps mt-6 text-[clamp(56px,7vw,120px)]">Prices</h2>
           <p className="mt-6 text-[17px] leading-[1.7] text-ash">
-            Starting prices from Angel’s menu. Scroll to open it.
+            Starting prices from Angel’s menu.
           </p>
         </div>
 
@@ -373,10 +342,6 @@ function Book() {
   return (
     <section id="book" className="sheet bg-night text-ivory">
       <Reveal className="relative mx-auto max-w-[1320px] overflow-hidden px-6 pt-28 md:px-[6vw] md:pt-36" threshold={0.15}>
-        <span aria-hidden className="r-ghost caps hollow pointer-events-none absolute -top-4 right-0 text-[30vw] md:text-[20vw]" style={v({ "--sc": "rgb(242 239 235 / 0.12)" })}>
-          Book
-        </span>
-
         <div className="relative grid gap-16 md:grid-cols-[1fr_1.2fr] md:gap-24">
           <div>
             <p className="r label text-ivory/55" style={v({ "--i": 0 })}>
@@ -434,7 +399,7 @@ function Book() {
         </div>
 
         <footer className="relative mt-32 border-t border-ivory/10 pt-16 pb-32">
-          <p aria-hidden className="caps hollow text-center text-[22vw] leading-[0.8] md:text-[17vw]" style={v({ "--sc": "rgb(242 239 235 / 0.35)" })}>
+          <p aria-hidden className="caps text-center text-[22vw] leading-[0.8] text-ivory md:text-[17vw]">
             AngelB
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-6 text-sm text-ivory/55">
