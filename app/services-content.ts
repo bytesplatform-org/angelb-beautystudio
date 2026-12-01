@@ -14,6 +14,8 @@ export type ServiceContent = {
   clips: { id: string; label: string; position: string; zoom?: number }[];
   /** A photo for the hero instead of a clip (braiding uses the braid menu photos) */
   heroImage?: string;
+  /** Areas or options offered, listed when there are no prices yet */
+  areas?: string[];
   /** Prices shown on the page; braiding shows the full braid menu from ./braids instead */
   prices?: [string, string][];
   bookLabel: string;
@@ -170,5 +172,45 @@ export const servicesContent: ServiceContent[] = [
     whatsappText: "Hi Angel, I'd like to book a facial.",
   },
 ];
+
+// Waxing has no page on her current site: this text is new and needs Angel's review, and prices are to come.
+servicesContent.push({
+  slug: "waxing",
+  name: "Waxing",
+  headline: "Smooth, clean waxing from brows to full body",
+  lead: "Full body, legs, arms, underarms, back and face, done with care for your comfort.",
+  personalTitle: "A more personal way to feel smooth",
+  paragraphs: [
+    "I start by talking through the areas you want waxed and any sensitivity, so the appointment suits your skin and your comfort. Each area is cleansed and prepped first, and I work in small sections for a clean, even result.",
+    "Afterwards I soothe the skin and share simple aftercare tips to help keep it calm and smooth between visits.",
+  ],
+  idealFor: [
+    "Anyone wanting smooth skin that lasts longer than shaving",
+    "Clients preparing for events, vacations or photos",
+    "Regular clients keeping up a waxing routine",
+    "First-time waxing clients",
+  ],
+  steps: [
+    ["Consultation", "We go over the areas you want waxed and any skin sensitivity."],
+    ["Waxing", "Each area is prepped and waxed in small sections for a clean finish."],
+    ["Aftercare", "Soothing care for your skin and tips to keep it smooth."],
+  ],
+  clips: [],
+  heroImage: "/media/waxing.svg",
+  areas: [
+    "Full body",
+    "Full legs",
+    "Half legs",
+    "Full arms",
+    "Half arms",
+    "Underarms",
+    "Back",
+    "Eyebrows",
+    "Upper lip",
+    "Chin",
+  ],
+  bookLabel: "Book your waxing",
+  whatsappText: "Hi Angel, I'd like to book waxing.",
+});
 
 export const getService = (slug: string) => servicesContent.find((s) => s.slug === slug);

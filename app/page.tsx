@@ -304,7 +304,7 @@ function About() {
 /* ---------- Marquee ---------- */
 
 function Marquee() {
-  const words = ["Knotless braids", "Miracle knotless", "Boho knotless", "Stitch braids", "Box braids", "Bora braids", "Highland twist", "Lashes", "Makeup"];
+  const words = ["Knotless braids", "Miracle knotless", "Boho knotless", "Stitch braids", "Box braids", "Bora braids", "Highland twist", "Lashes", "Makeup", "Waxing"];
   const row = (
     <span className="flex shrink-0 items-center">
       {words.map((w) => (
@@ -359,13 +359,21 @@ function Services() {
                 <Clip id={s.video} label={`${s.name} by Angel`} zoom={s.zoom ?? 1} position={s.position} />
               ) : (
                 <div className="clip">
-                  <Image src={s.image!} alt={s.name} fill sizes="(min-width: 768px) 30vw, 76vw" className="object-cover" style={{ objectPosition: s.position }} />
+                  <Image
+                    src={s.image!}
+                    alt={s.name}
+                    fill
+                    unoptimized={s.image!.endsWith(".svg")}
+                    sizes="(min-width: 768px) 30vw, 76vw"
+                    className="object-cover"
+                    style={{ objectPosition: s.position }}
+                  />
                 </div>
               )}
               <div className="mt-6 flex items-start justify-between gap-6">
                 <div>
                   <h3 className="caps text-[clamp(28px,2.4vw,40px)]">{s.name}</h3>
-                  <p className="mt-3 max-w-[24rem] text-[15px] leading-6 text-ash">{s.line}</p>
+                  <p className="mt-3 min-h-12 max-w-[24rem] text-[15px] leading-6 text-ash">{s.line}</p>
                 </div>
                 <span className="mt-1 grid size-12 flex-none place-items-center rounded-full border border-char/20 transition-[background-color,color,border-color] duration-200 ease-soft group-hover:border-char group-hover:bg-char group-hover:text-ivory">
                   <Arrow />

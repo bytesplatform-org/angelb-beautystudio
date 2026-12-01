@@ -65,6 +65,13 @@ export const services: {
     zoom: 1.2,
     href: "/services/arlington-facial-treatment",
   },
+  {
+    name: "Waxing",
+    line: "Full body, legs, arms, underarms, back and face.",
+    image: "/media/waxing.svg",
+    position: "center",
+    href: "/services/waxing",
+  },
 ];
 
 export const prices: { group: string; items: [string, string][] }[] = [
@@ -124,6 +131,7 @@ export const bookable = [
   "Silk press or press and curl",
   "Wig installation or extensions",
   "Facial or skincare",
+  "Waxing",
   "Nails",
   "Not sure yet",
 ];
@@ -136,6 +144,7 @@ export const servicePages: { name: string; href: string }[] = [
   { name: "Beauty Transformations", href: "/services/beauty-transformations" },
   { name: "Hair relaxer", href: "/services/hair-relaxer-arlington" },
   { name: "Facial", href: "/services/arlington-facial-treatment" },
+  { name: "Waxing", href: "/services/waxing" },
 ];
 
 // Full menu for the pricing page, from her current pricing page.

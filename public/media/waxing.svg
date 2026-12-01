@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="A wax warmer with a spatula">
+  <!-- Placeholder illustration for the waxing service until a real photo or video is added -->
+  <rect width="400" height="500" fill="#c7a676"/>
+  <circle cx="200" cy="250" r="160" fill="#dcc29c" opacity="0.6"/>
+  <circle cx="200" cy="250" r="110" fill="#e6d2b4" opacity="0.5"/>
+
+  <!-- Spatula, resting in the pot -->
+  <g transform="translate(250 262) rotate(24)">
+    <rect x="-11" y="-170" width="22" height="190" rx="11" fill="#faf8f5" stroke="#2c2c2c" stroke-width="3"/>
+    <path d="M-11 -10 h22 v18 a11 11 0 0 1 -22 0 z" fill="#e3ad5c"/>
+  </g>
+
+  <!-- Pot -->
+  <rect x="118" y="252" width="164" height="150" rx="30" fill="#f2efeb" stroke="#2c2c2c" stroke-width="3"/>
+  <rect x="106" y="236" width="188" height="28" rx="14" fill="#faf8f5" stroke="#2c2c2c" stroke-width="3"/>
+  <ellipse cx="200" cy="250" rx="80" ry="8" fill="#e3ad5c"/>
+
+  <!-- Wax drip over the rim -->
+  <path d="M160 262 v30 a10 10 0 0 0 20 0 v-30 z" fill="#e3ad5c"/>
+  <circle cx="170" cy="312" r="6" fill="#e3ad5c"/>
+
+  <!-- Dial and base -->
+  <circle cx="200" cy="340" r="17" fill="none" stroke="#2c2c2c" stroke-width="3"/>
+  <line x1="200" y1="340" x2="210" y2="330" stroke="#2c2c2c" stroke-width="3" stroke-linecap="round"/>
+  <rect x="132" y="400" width="136" height="14" rx="7" fill="#2c2c2c"/>
+</svg>

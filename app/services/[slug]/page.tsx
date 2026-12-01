@@ -108,7 +108,15 @@ function Hero({ s, book }: { s: ServiceContent; book: string }) {
         <div className="service-arch absolute bottom-0 left-1/2 w-[min(76vw,30rem)] -translate-x-1/2 md:w-[min(30vw,48svh)]">
           {s.heroImage ? (
             <div className="clip h-full w-full">
-              <Image src={s.heroImage} alt={s.name} fill priority sizes="(min-width: 768px) 30vw, 76vw" className="object-cover" />
+              <Image
+                src={s.heroImage}
+                alt={s.name}
+                fill
+                priority
+                unoptimized={s.heroImage.endsWith(".svg")}
+                sizes="(min-width: 768px) 30vw, 76vw"
+                className="object-cover"
+              />
             </div>
           ) : (
             <Clip id={clip.id} label={clip.label} position={clip.position} zoom={clip.zoom ?? 1} priority className="h-full w-full" />
@@ -217,9 +225,23 @@ function Prices({ s, book }: { s: ServiceContent; book: string }) {
               ))}
             </ul>
           ) : (
-            <p className="r mt-6 max-w-md text-[17px] leading-[1.7] text-ash" style={v({ "--i": 1 })}>
-              Message Angel with what you have in mind and she’ll share the price for your look.
-            </p>
+            <>
+              {s.areas && (
+                <ul className="r mt-8 grid grid-cols-2 gap-x-8 border-t border-char/15" style={v({ "--i": 1 })}>
+                  {s.areas.map((a) => (
+                    <li key={a} className="flex items-center gap-3 border-b border-char/15 py-4 text-[17px]">
+                      <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-camel-deep" />
+                      {a}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <p className="r mt-6 max-w-md text-[17px] leading-[1.7] text-ash" style={v({ "--i": 2 })}>
+                {s.areas
+                  ? "Message Angel with the areas you'd like waxed and she’ll share the price."
+                  : "Message Angel with what you have in mind and she’ll share the price for your look."}
+              </p>
+            </>
           )}
         </div>
         <div className="r flex flex-wrap items-center gap-x-8 gap-y-4 md:justify-end" style={v({ "--i": 2 })}>
