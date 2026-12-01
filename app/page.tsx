@@ -16,6 +16,7 @@ import {
   PHONE_TEL,
   WHATSAPP,
   WHATSAPP_BRAIDS,
+  braidClips,
   bookable,
   hours,
   prices,
@@ -212,7 +213,7 @@ function Braids() {
           </div>
 
           <div className="r md:sticky md:top-28 md:col-start-2 md:row-span-2 md:row-start-1" style={v({ "--i": 1 })}>
-            <BraidShowcase slides={featuredBraids.filter((b) => b.image).map((b) => ({ src: b.image!, label: b.name }))} />
+            <BraidShowcase clips={braidClips} />
           </div>
 
           <div className="r" style={v({ "--i": 2 })}>

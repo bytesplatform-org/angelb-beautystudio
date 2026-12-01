@@ -12,6 +12,13 @@ export const EMAIL = "angelfolly5050@yahoo.com";
 export const INSTAGRAM = "https://instagram.com/angelb_beautystudio";
 export const TIKTOK = "https://www.tiktok.com/@angelb_beautystudio0";
 
+// Angel's own braid videos, shown in the braid showcase, the services carousel and the Braiding hero
+export const braidClips = [
+  { id: "3HK2GZ72M6V56HD8FPQCNZTTJ9", label: "Stitch braids", position: "center 35%" },
+  { id: "5EWKW492NJGF5CWYCWHQ7N4NM8", label: "Boho braids", position: "center 30%" },
+  { id: "2VHSSP6WEP09XFTKYNSEM75194", label: "The finished look", position: "center 20%" },
+];
+
 export const services: {
   name: string;
   line: string;
@@ -25,7 +32,7 @@ export const services: {
   {
     name: "Braiding",
     line: "Knotless, miracle knotless, boho, stitch, box, Bora and more: 22 styles in all.",
-    image: "/media/braids/medium-bohemian-knotless.jpg",
+    video: "5EWKW492NJGF5CWYCWHQ7N4NM8",
     position: "center 30%",
     href: "/services/braiding",
   },

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const QUERY = "(prefers-reduced-motion: reduce)";
@@ -10,15 +9,15 @@ function subscribeReduced(cb: () => void) {
   return () => mq.removeEventListener("change", cb);
 }
 
-type Slide = { src: string; label: string };
+type ClipInfo = { id: string; label: string; position: string };
 
-const DURATION = 4500;
+const DURATION = 6000;
 
 /**
- * One large arch that shows braid photos in turn, crossfading with a slow zoom.
- * Story-style bars underneath show progress and let people jump to a style.
+ * One large arch that plays Angel's braid clips in turn, crossfading between them.
+ * Story-style bars underneath show progress and let people jump to a clip.
  */
-export function BraidShowcase({ slides }: { slides: Slide[] }) {
+export function BraidShowcase({ clips }: { clips: ClipInfo[] }) {
   const [active, setActive] = useState(0);
   const [inView, setInView] = useState(false);
   const reduced = useSyncExternalStore(
@@ -27,6 +26,7 @@ export function BraidShowcase({ slides }: { slides: Slide[] }) {
     () => false,
   );
   const wrap = useRef<HTMLDivElement>(null);
+  const videos = useRef<(HTMLVideoElement | null)[]>([]);
 
   useEffect(() => {
     const el = wrap.current;
@@ -36,7 +36,16 @@ export function BraidShowcase({ slides }: { slides: Slide[] }) {
     return () => io.disconnect();
   }, []);
 
-  const next = useCallback(() => setActive((a) => (a + 1) % slides.length), [slides.length]);
+  // Only the visible clip plays, and only while the showcase is on screen
+  useEffect(() => {
+    videos.current.forEach((v, i) => {
+      if (!v) return;
+      if (i === active && inView && !reduced) v.play().catch(() => {});
+      else v.pause();
+    });
+  }, [active, inView, reduced]);
+
+  const next = useCallback(() => setActive((a) => (a + 1) % clips.length), [clips.length]);
 
   useEffect(() => {
     if (!inView || reduced) return;
@@ -45,49 +54,59 @@ export function BraidShowcase({ slides }: { slides: Slide[] }) {
   }, [active, inView, reduced, next]);
 
   return (
-    <div ref={wrap}>
+    <div ref={wrap} className="braid-showcase">
       <div className="relative aspect-[4/5] max-h-[72svh] w-full overflow-hidden rounded-t-[999px] rounded-b-2xl bg-camel-deep">
-        {slides.map((s, i) => (
-          <Image
-            key={s.src}
-            src={s.src}
-            alt={s.label}
-            fill
-            sizes="(min-width: 768px) 40vw, 90vw"
-            priority={i === 0}
+        {clips.map((c, i) => (
+          <video
+            key={c.id}
+            ref={(el) => {
+              videos.current[i] = el;
+            }}
+            src={`/media/${c.id}.mp4`}
+            poster={`/media/${c.id}.jpg`}
+            muted
+            loop
+            playsInline
+            preload={i === 0 ? "auto" : "metadata"}
+            aria-label={c.label}
             aria-hidden={i !== active}
-            className="object-cover transition-[opacity,transform] duration-[1200ms] ease-soft"
+            className="absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 ease-soft"
             style={{
+              objectPosition: c.position,
               opacity: i === active ? 1 : 0,
-              transform: i === active && !reduced ? "scale(1.04)" : "scale(1)",
+              transform: i === active ? "scale(1)" : "scale(1.06)",
             }}
           />
         ))}
-        <p className="absolute bottom-4 left-4 rounded-full bg-paper/90 px-4 py-2 text-sm text-char backdrop-blur-sm">
-          {slides[active].label}
-        </p>
       </div>
 
-      <div className="mt-5 flex gap-2" role="tablist" aria-label="Braid styles">
-        {slides.map((s, i) => (
+      <div className="mt-5 grid gap-4" style={{ gridTemplateColumns: `repeat(${clips.length}, 1fr)` }} role="tablist" aria-label="Braid clips">
+        {clips.map((c, i) => (
           <button
-            key={s.src}
+            key={c.id}
             type="button"
             role="tab"
             aria-selected={i === active}
-            aria-label={s.label}
             onClick={() => setActive(i)}
-            className="relative h-6 flex-1"
+            className="group text-left"
           >
-            <span className="absolute inset-x-0 top-1/2 block h-px overflow-hidden bg-char/15">
+            <span className="relative block h-px w-full overflow-hidden bg-char/15">
               <span
                 key={`${active}-${i}`}
                 className="absolute inset-0 origin-left bg-char"
                 style={{
-                  transform: i < active || (i === active && (reduced || !inView)) ? "scaleX(1)" : "scaleX(0)",
+                  transform: i < active ? "scaleX(1)" : "scaleX(0)",
                   animation: i === active && inView && !reduced ? `story ${DURATION}ms linear forwards` : undefined,
+                  ...(i === active && (reduced || !inView) ? { transform: "scaleX(1)" } : {}),
                 }}
               />
+            </span>
+            <span
+              className={`mt-3 block text-sm transition-colors duration-200 ease-soft ${
+                i === active ? "text-char" : "text-ash group-hover:text-char"
+              }`}
+            >
+              {c.label}
             </span>
           </button>
         ))}
