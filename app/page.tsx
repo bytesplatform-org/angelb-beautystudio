@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { CSSProperties } from "react";
 import { BookingForm, Arrow } from "./components/booking-form";
 import { Clip, Reveal, Scene, SmoothScroll } from "./components/motion";
@@ -244,9 +245,9 @@ function Braids() {
                 Book your braids
                 <Arrow className="transition-transform duration-300 ease-soft group-hover:translate-x-1" />
               </a>
-              <a href={`${SITE}/pricing`} className="text-[15px] text-ash underline decoration-ash/30 underline-offset-4 transition-colors hover:text-char">
+              <Link href="/pricing" className="text-[15px] text-ash underline decoration-ash/30 underline-offset-4 transition-colors hover:text-char">
                 Full price list
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -438,9 +439,9 @@ function Prices() {
         <div className="prices-board absolute inset-0 flex flex-col justify-center px-6 md:px-[6vw]">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 className="caps text-[clamp(48px,6vw,104px)]">The menu</h2>
-            <a href={`${SITE}/pricing`} className="label flex items-center gap-3 pb-3 text-char">
+            <Link href="/pricing" className="label flex items-center gap-3 pb-3 text-char">
               Full price list <Arrow />
-            </a>
+            </Link>
           </div>
           <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-3 md:gap-14">
             {prices.map((p) => (

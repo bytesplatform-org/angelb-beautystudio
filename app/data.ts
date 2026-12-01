@@ -109,6 +109,16 @@ export const bookable = [
   "Not sure yet",
 ];
 
+// One page per service (to be built). Paths match the slugs on her current site.
+export const servicePages: { name: string; href: string }[] = [
+  { name: "Braiding", href: "/services/braiding" },
+  { name: "Makeup Artistry", href: "/services/makeup-artistry" },
+  { name: "3D Lash Design", href: "/services/3d-lash-design" },
+  { name: "Beauty Transformations", href: "/services/beauty-transformations" },
+  { name: "Hair relaxer", href: "/services/hair-relaxer-arlington" },
+  { name: "Facial", href: "/services/arlington-facial-treatment" },
+];
+
 // Braids lead the site: Angel does most of her business with them.
 export const braidStyles: { name: string; from: string; tiers?: [string, string][] }[] = [
   { name: "Knotless braids", from: "$140" },
@@ -161,4 +171,57 @@ export const braidClips = [
   { id: "3HK2GZ72M6V56HD8FPQCNZTTJ9", label: "Stitch braids", position: "center 35%" },
   { id: "5EWKW492NJGF5CWYCWHQ7N4NM8", label: "Boho braids", position: "center 30%" },
   { id: "2VHSSP6WEP09XFTKYNSEM75194", label: "The finished look", position: "center 20%" },
+];
+
+// Full menu for the pricing page, from her current pricing page.
+// Relaxer comes from her relaxer service page; it is not on the old price list.
+export const braidBasics: [string, string][] = [
+  ["Box braids", "$120+"],
+  ["Knotless braids", "$140+"],
+  ["Stitch braids", "$100+"],
+];
+
+export const menu: { id: string; group: string; items: [string, string][] }[] = [
+  {
+    id: "hair",
+    group: "Hair",
+    items: [
+      ["Silk press", "$70"],
+      ["Press & curl", "$85"],
+      ["Hair treatments", "$60"],
+      ["Relaxer", "$70"],
+      ["Extensions", "$120+"],
+      ["Wig installations", "$150+"],
+    ],
+  },
+  {
+    id: "skincare",
+    group: "Skincare",
+    items: [
+      ["Facials", "$60"],
+      ["Skincare treatments", "$75"],
+      ["Hydration", "$65"],
+      ["Glow treatments", "$85"],
+    ],
+  },
+  {
+    id: "nails",
+    group: "Nails",
+    items: [
+      ["Acrylics", "$50"],
+      ["Gel nails", "$45"],
+      ["Manicures", "$35"],
+      ["Pedicures", "$45"],
+      ["Nail art", "$25+"],
+    ],
+  },
+  {
+    id: "body-care",
+    group: "Body care",
+    items: [
+      ["Nourishing treatments", "$70"],
+      ["Exfoliation", "$60"],
+      ["Hydration", "$65"],
+    ],
+  },
 ];
