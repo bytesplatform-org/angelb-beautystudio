@@ -471,7 +471,7 @@ function Book() {
               ))}
             </h2>
             <p className="r mt-8 max-w-sm text-[17px] leading-[1.7] text-ivory/70" style={v({ "--i": 3 })}>
-              Send the service you want and a time that suits you. Angel replies on WhatsApp.
+              Send the service you want and a time that suits you, and Angel will get back to you to confirm.
             </p>
 
             <dl className="r mt-12 grid gap-8 text-[15px]" style={v({ "--i": 4 })}>

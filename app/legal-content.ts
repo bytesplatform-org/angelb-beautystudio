@@ -162,7 +162,7 @@ export const privacy: LegalDoc = {
       heading: "1. Personal Data We Collect",
       blocks: [
         p(
-          "1.1 Communications. When you send us a message through the booking form on our site (which opens WhatsApp with your message), by WhatsApp, phone, email or other means, request information from us, sign up for our email list, complete online forms, or contact us for any other reason we collect any data you provide, such as your name, company, email, and the content of your message.",
+          "1.1 Communications. When you send us a message through the booking form on our site (which emails your request to us through our form provider, Web3Forms), by WhatsApp, phone, email or other means, request information from us, sign up for our email list, complete online forms, or contact us for any other reason we collect any data you provide, such as your name, company, email, and the content of your message.",
         ),
         p(
           "1.2 Activity and System Data (including Cookies). In addition, when you use the site, we may gather certain information automatically about your computer or mobile device, such as your operating system, your IP address, device ID, as well as your browsing history (e.g. the other sites you've visited before ours) and any other information regarding your use of our site. This data may be collected via essential cookies, which are necessary for the proper functioning of the site, as well as non-essential cookies, which you may choose to disable or remove at any time (for more information about the cookies we use and how to manage your preferences, see cookies section below).",
