@@ -370,7 +370,7 @@ function Services() {
           </div>
 
           {services.map((s, i) => (
-            <a
+            <Link
               key={s.name}
               href={s.href}
               className="svc-card group block"
@@ -389,7 +389,7 @@ function Services() {
                   <Arrow />
                 </span>
               </div>
-            </a>
+            </Link>
           ))}
           <div className="w-[6vw] flex-none" />
         </div>

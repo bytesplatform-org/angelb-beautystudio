@@ -15,28 +15,28 @@ export const services = [
     line: "Box, knotless, stitch, Senegalese, boho and Fulani. Protective styles built for comfort and to last.",
     video: "5EWKW492NJGF5CWYCWHQ7N4NM8",
     position: "center 30%",
-    href: `${SITE}/services/braiding`,
+    href: "/services/braiding",
   },
   {
     name: "Makeup",
     line: "Subtle or bold, for brides, events, photoshoots and everyday polish.",
     video: "2VHSSP6WEP09XFTKYNSEM75194",
     position: "center 20%",
-    href: `${SITE}/services/makeup-artistry`,
+    href: "/services/makeup-artistry",
   },
   {
     name: "3D lashes",
     line: "Volume and depth that feel light and still look like your lashes.",
     video: "05V51YBFSAB22HWW5P2CGN8VNS",
     position: "center",
-    href: `${SITE}/services/3d-lash-design`,
+    href: "/services/3d-lash-design",
   },
   {
     name: "Transformations",
     line: "Wig installs and a fresh look, subtle or bold, planned with you.",
     video: "3VJEVEXFEY8TKE896E7A3AHZ17",
     position: "center 25%",
-    href: `${SITE}/services/beauty-transformations`,
+    href: "/services/beauty-transformations",
   },
   {
     name: "Facials & relaxers",
@@ -44,7 +44,7 @@ export const services = [
     video: "3VNQH3ZRSDAGTS405BFCQN39NT",
     position: "62% 30%",
     zoom: 1.2,
-    href: `${SITE}/services/arlington-facial-treatment`,
+    href: "/services/arlington-facial-treatment",
   },
 ];
 
