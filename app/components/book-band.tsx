@@ -1,8 +1,8 @@
-import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Arrow } from "./booking-form";
+import { SiteFooter } from "./site-footer";
 import { Reveal } from "./motion";
-import { EMAIL, INSTAGRAM, PHONE_DISPLAY, PHONE_TEL, WHATSAPP, hours } from "../data";
+import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP, hours } from "../data";
 
 const v = (vars: Record<string, string | number>) => vars as CSSProperties;
 
@@ -52,23 +52,7 @@ export function BookBand({ whatsapp = WHATSAPP }: { whatsapp?: string }) {
           </div>
         </div>
 
-        <footer className="mt-28 flex flex-wrap items-center justify-between gap-6 border-t border-ivory/10 pt-10 pb-12 text-sm text-ivory/55">
-          <p>© 2026 AngelB Beauty Studio · Arlington, Texas</p>
-          <div className="flex flex-wrap gap-6">
-            <a href={`mailto:${EMAIL}`} className="transition-colors hover:text-ivory">
-              {EMAIL}
-            </a>
-            <a href={INSTAGRAM} className="transition-colors hover:text-ivory">
-              Instagram
-            </a>
-            <Link href="/legal/terms" className="transition-colors hover:text-ivory">
-              Terms
-            </Link>
-            <Link href="/legal/privacy" className="transition-colors hover:text-ivory">
-              Privacy
-            </Link>
-          </div>
-        </footer>
+        <SiteFooter />
       </Reveal>
     </section>
   );

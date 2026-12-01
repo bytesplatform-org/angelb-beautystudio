@@ -4,6 +4,8 @@ import type { CSSProperties } from "react";
 import { BookingForm, Arrow } from "./components/booking-form";
 import { Clip, Reveal, Scene, SmoothScroll } from "./components/motion";
 import { SiteHeader } from "./components/site-header";
+import { SiteFooter } from "./components/site-footer";
+import { FloatingBook } from "./components/floating-book";
 import { BraidShowcase } from "./components/braid-showcase";
 import {
   EMAIL,
@@ -50,12 +52,7 @@ export default function Home() {
         <Prices />
         <Book />
       </main>
-      <a
-        href="#book"
-        className="fixed right-5 bottom-5 z-50 inline-flex h-12 items-center gap-2 rounded-full border border-ivory/15 bg-char px-6 text-sm text-ivory shadow-[0_12px_32px_rgba(31,30,28,0.25)] transition-[background-color,transform] duration-200 ease-soft hover:bg-night active:scale-[0.97] md:right-8 md:bottom-8"
-      >
-        Book with Angel
-      </a>
+      <FloatingBook />
     </>
   );
 }
@@ -527,25 +524,7 @@ function Book() {
           </div>
         </div>
 
-        <footer className="relative mt-32 border-t border-ivory/10 pt-16 pb-32">
-          <p aria-hidden className="caps text-center text-[22vw] leading-[0.8] text-ivory md:text-[17vw]">
-            AngelB
-          </p>
-          <div className="mt-10 flex flex-wrap items-center justify-between gap-6 text-sm text-ivory/55">
-            <p>© 2026 AngelB Beauty Studio · Arlington, Texas</p>
-            <div className="flex gap-6">
-              <a href={INSTAGRAM} className="transition-colors hover:text-ivory">
-                Instagram
-              </a>
-              <Link href="/legal/terms" className="transition-colors hover:text-ivory">
-                Terms
-              </Link>
-              <Link href="/legal/privacy" className="transition-colors hover:text-ivory">
-                Privacy
-              </Link>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter />
       </Reveal>
     </section>
   );
