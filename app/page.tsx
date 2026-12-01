@@ -10,7 +10,6 @@ import {
   INSTAGRAM,
   PHONE_DISPLAY,
   PHONE_TEL,
-  SITE,
   WHATSAPP,
   WHATSAPP_BRAIDS,
   bookable,
@@ -538,12 +537,12 @@ function Book() {
               <a href={INSTAGRAM} className="transition-colors hover:text-ivory">
                 Instagram
               </a>
-              <a href={`${SITE}/legal/terms`} className="transition-colors hover:text-ivory">
+              <Link href="/legal/terms" className="transition-colors hover:text-ivory">
                 Terms
-              </a>
-              <a href={`${SITE}/legal/privacy`} className="transition-colors hover:text-ivory">
+              </Link>
+              <Link href="/legal/privacy" className="transition-colors hover:text-ivory">
                 Privacy
-              </a>
+              </Link>
             </div>
           </div>
         </footer>

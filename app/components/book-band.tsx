@@ -1,7 +1,8 @@
+import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Arrow } from "./booking-form";
 import { Reveal } from "./motion";
-import { EMAIL, INSTAGRAM, PHONE_DISPLAY, PHONE_TEL, SITE, WHATSAPP, hours } from "../data";
+import { EMAIL, INSTAGRAM, PHONE_DISPLAY, PHONE_TEL, WHATSAPP, hours } from "../data";
 
 const v = (vars: Record<string, string | number>) => vars as CSSProperties;
 
@@ -60,12 +61,12 @@ export function BookBand({ whatsapp = WHATSAPP }: { whatsapp?: string }) {
             <a href={INSTAGRAM} className="transition-colors hover:text-ivory">
               Instagram
             </a>
-            <a href={`${SITE}/legal/terms`} className="transition-colors hover:text-ivory">
+            <Link href="/legal/terms" className="transition-colors hover:text-ivory">
               Terms
-            </a>
-            <a href={`${SITE}/legal/privacy`} className="transition-colors hover:text-ivory">
+            </Link>
+            <Link href="/legal/privacy" className="transition-colors hover:text-ivory">
               Privacy
-            </a>
+            </Link>
           </div>
         </footer>
       </Reveal>
