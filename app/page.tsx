@@ -91,6 +91,49 @@ function HeroTitle() {
   );
 }
 
+/** A salon seal: the licence line runs around a slowly turning ring, scissors at the centre. */
+function Seal() {
+  const ring = "Licensed cosmetologist · Serving DFW · Arlington, Texas · ";
+  return (
+    <div className="seal group size-[104px] md:size-[168px]" role="img" aria-label="Licensed cosmetologist serving DFW">
+      <svg viewBox="0 0 200 200" className="size-full overflow-visible text-char" aria-hidden>
+        <defs>
+          <path id="seal-ring" d="M 100 100 m -78 0 a 78 78 0 1 1 156 0 a 78 78 0 1 1 -156 0" />
+        </defs>
+        <circle cx="100" cy="100" r="97" fill="none" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1" />
+        <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1" strokeDasharray="2 4" />
+        <g className="seal-ring">
+          <text fontSize="13" fill="currentColor" className="font-sans" style={{ letterSpacing: "0.18em", textTransform: "uppercase" }}>
+            <textPath href="#seal-ring" textLength="486" lengthAdjust="spacing">
+              {ring}
+            </textPath>
+          </text>
+        </g>
+        {/* Salon shears, blades nearly closed */}
+        <g
+          className="seal-scissors"
+          transform="translate(100 100) rotate(-40) scale(3.1) translate(-11.5 -12)"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <g className="blade-a">
+            <circle cx="3.5" cy="9.2" r="2.4" vectorEffect="non-scaling-stroke" />
+            <path d="M5.6 10.3 L10 12 Q16 12.7 22 12.2" vectorEffect="non-scaling-stroke" />
+          </g>
+          <g className="blade-b">
+            <circle cx="3.5" cy="14.8" r="2.4" vectorEffect="non-scaling-stroke" />
+            <path d="M5.6 13.7 L10 12 Q16 11.3 22 11.8" vectorEffect="non-scaling-stroke" />
+          </g>
+          <circle cx="10" cy="12" r="0.7" fill="currentColor" stroke="none" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
 function Hero() {
   return (
     <Scene id="top" className="hero">
@@ -109,14 +152,12 @@ function Hero() {
         >
           Arlington, Texas <span className="block h-16 w-px bg-ash/50" />
         </p>
-        <p
-          className="hero-in absolute top-[40svh] right-[6vw] hidden text-[15px] leading-6 text-char md:block"
+        <div
+          className="hero-in absolute top-[15svh] right-[5vw] z-[3] md:top-[30svh] md:right-[8vw]"
           style={v({ "--i": 4 })}
         >
-          Licensed cosmetologist
-          <br />
-          <span className="pl-6">serving DFW</span>
-        </p>
+          <Seal />
+        </div>
 
         <HeroTitle />
         <div className="hero-figure">

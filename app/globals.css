@@ -294,6 +294,46 @@ body {
   pointer-events: none;
 }
 
+/* Salon seal: the ring turns slowly, the scissors snip on hover */
+.seal-ring {
+  transform-box: view-box;
+  transform-origin: 100px 100px;
+  animation: seal-spin 32s linear infinite;
+}
+@keyframes seal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.seal .blade-a,
+.seal .blade-b {
+  transform-box: fill-box;
+  transition: transform 180ms var(--ease-soft);
+}
+.seal .blade-a {
+  /* Pivot at (10, 12) inside each blade's box */
+  transform-origin: 8.9px 5.2px;
+}
+.seal .blade-b {
+  transform-origin: 8.9px 0.6px;
+}
+.seal:hover .blade-a {
+  animation: snip-a 0.5s var(--ease-soft) 2;
+}
+.seal:hover .blade-b {
+  animation: snip-b 0.5s var(--ease-soft) 2;
+}
+@keyframes snip-a {
+  50% {
+    transform: rotate(-12deg);
+  }
+}
+@keyframes snip-b {
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
 /* A section that slides up over the sticky one before it */
 .sheet {
   position: relative;
@@ -488,6 +528,9 @@ body {
   .hero-word span,
   .hero-sub,
   .hero-in,
+  .seal-ring,
+  .seal .blade-a,
+  .seal .blade-b,
   .marquee-track {
     animation: none;
   }
