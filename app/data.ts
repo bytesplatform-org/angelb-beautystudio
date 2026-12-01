@@ -7,6 +7,7 @@ export const WHATSAPP = "https://wa.me/16822565664";
 export const WHATSAPP_BRAIDS = `${WHATSAPP}?text=${encodeURIComponent("Hi Angel, I'd like to book braids.")}`;
 export const EMAIL = "angelfolly5050@yahoo.com";
 export const INSTAGRAM = "https://instagram.com/angelb_beautystudio";
+export const TIKTOK = "https://www.tiktok.com/@angelb_beautystudio0";
 
 export const services = [
   {

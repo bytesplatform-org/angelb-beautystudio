@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EMAIL, INSTAGRAM } from "../data";
+import { EMAIL, INSTAGRAM, TIKTOK } from "../data";
 
 /** The one footer every page ends with, on the dark booking section. */
 export function SiteFooter({ className = "mt-28" }: { className?: string }) {
@@ -14,6 +14,9 @@ export function SiteFooter({ className = "mt-28" }: { className?: string }) {
         </a>
         <a href={INSTAGRAM} className="transition-colors hover:text-ivory">
           Instagram
+        </a>
+        <a href={TIKTOK} className="transition-colors hover:text-ivory">
+          TikTok
         </a>
         <Link href="/legal/terms" className="transition-colors hover:text-ivory">
           Terms
