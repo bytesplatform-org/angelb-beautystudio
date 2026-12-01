@@ -156,7 +156,7 @@ function Hero() {
           Arlington, Texas <span className="block h-16 w-px bg-ash/50" />
         </p>
         <div
-          className="hero-in absolute top-[15svh] right-[5vw] z-[3] md:top-[30svh] md:right-[8vw]"
+          className="hero-in absolute top-[44svh] right-[4vw] z-[3] md:top-[30svh] md:right-[8vw]"
           style={v({ "--i": 4 })}
         >
           <Seal />

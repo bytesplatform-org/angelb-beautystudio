@@ -137,10 +137,11 @@ body {
 /* ---------- Hero ---------- */
 
 .hero {
-  /* Figure height; the cut-out is 664 × 1598 */
-  --fh: 54svh;
-  --fb: 33svh;
-  --ht: 68svh;
+  /* Figure height and bottom, title top; the cut-out is 664 × 1598.
+     Phones: title at the top, Angel standing below it down to the bottom edge */
+  --fh: 62svh;
+  --fb: 0px;
+  --ht: 13svh;
   height: 200svh;
 }
 @media (min-width: 768px) {
@@ -216,13 +217,6 @@ body {
   object-position: bottom;
   transform-origin: 50% 100%;
   transform: scale(calc(1 + var(--p) * 0.08));
-}
-/* On phones the figure ends above the title, so its cut edge fades out */
-@media (max-width: 767px) {
-  .hero-figure img {
-    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
-  }
 }
 .hero-title {
   position: absolute;
