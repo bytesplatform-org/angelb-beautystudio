@@ -4,6 +4,7 @@ export const SITE = "https://angelb-beautystudio.com";
 export const PHONE_DISPLAY = "(682) 256-5664";
 export const PHONE_TEL = "tel:+16822565664";
 export const WHATSAPP = "https://wa.me/16822565664";
+export const WHATSAPP_BRAIDS = `${WHATSAPP}?text=${encodeURIComponent("Hi Angel, I'd like to book braids.")}`;
 export const EMAIL = "angelfolly5050@yahoo.com";
 export const INSTAGRAM = "https://instagram.com/angelb_beautystudio";
 
@@ -91,7 +92,12 @@ export const hours: [string, string][] = [
 ];
 
 export const bookable = [
-  "Braids",
+  "Knotless braids",
+  "Boho braids",
+  "Stitch braids",
+  "Fulani braids",
+  "Senegalese twist",
+  "Box braids",
   "Makeup",
   "3D lashes",
   "Beauty transformation",
@@ -101,4 +107,58 @@ export const bookable = [
   "Facial or skincare",
   "Nails",
   "Not sure yet",
+];
+
+// Braids lead the site: Angel does most of her business with them.
+export const braidStyles: { name: string; from: string; tiers?: [string, string][] }[] = [
+  { name: "Knotless braids", from: "$140" },
+  {
+    name: "Boho braids",
+    from: "$150",
+    tiers: [
+      ["Bohemian style", "$150"],
+      ["Loose & soft", "$170"],
+      ["Trendy", "$190"],
+    ],
+  },
+  {
+    name: "Stitch braids",
+    from: "$100",
+    tiers: [
+      ["Clean", "$100"],
+      ["Neat", "$120"],
+      ["Stylish", "$150"],
+    ],
+  },
+  {
+    name: "Fulani braids",
+    from: "$120",
+    tiers: [
+      ["Traditional", "$120"],
+      ["Modern", "$140"],
+      ["Stylish", "$160"],
+    ],
+  },
+  {
+    name: "Senegalese twist",
+    from: "$120",
+    tiers: [
+      ["Classic", "$120"],
+      ["Trendy", "$140"],
+      ["Protective", "$160"],
+    ],
+  },
+  { name: "Box braids", from: "$120" },
+];
+
+export const braidSteps: [string, string][] = [
+  ["Consultation", "We talk through your hair type, the style you want and how long you want it to last."],
+  ["Braiding session", "Angel braids with care and attention, for a neat, comfortable, long-lasting style."],
+  ["Aftercare", "You leave with simple guidance to keep your braids fresh between appointments."],
+];
+
+export const braidClips = [
+  { id: "3HK2GZ72M6V56HD8FPQCNZTTJ9", label: "Stitch braids", position: "center 35%" },
+  { id: "5EWKW492NJGF5CWYCWHQ7N4NM8", label: "Boho braids", position: "center 30%" },
+  { id: "2VHSSP6WEP09XFTKYNSEM75194", label: "The finished look", position: "center 20%" },
 ];

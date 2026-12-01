@@ -6,6 +6,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 const v = (vars: Record<string, string | number>) => vars as CSSProperties;
 
 const links = [
+  ["Braids", "#braids"],
   ["Services", "#services"],
   ["Prices", "#prices"],
   ["Book", "#book"],

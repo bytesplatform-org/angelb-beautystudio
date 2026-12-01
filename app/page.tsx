@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { BookingForm, Arrow } from "./components/booking-form";
 import { Clip, Reveal, Scene, SmoothScroll } from "./components/motion";
 import { SiteHeader } from "./components/site-header";
+import { BraidShowcase } from "./components/braid-showcase";
 import {
   EMAIL,
   INSTAGRAM,
@@ -10,7 +11,11 @@ import {
   PHONE_TEL,
   SITE,
   WHATSAPP,
+  WHATSAPP_BRAIDS,
   bookable,
+  braidClips,
+  braidSteps,
+  braidStyles,
   hours,
   prices,
   services,
@@ -38,6 +43,7 @@ export default function Home() {
       <SiteHeader phone={PHONE_DISPLAY} phoneHref={PHONE_TEL} />
       <main>
         <Hero />
+        <Braids />
         <About />
         <Marquee />
         <Services />
@@ -85,7 +91,7 @@ function HeroTitle() {
             <Letters text="Studio" from={6} />
           </span>
         </h1>
-        <p className="hero-sub label">Braids · Lashes · Makeup</p>
+        <p className="hero-sub label">Braid specialist · Lashes · Makeup</p>
       </div>
     </div>
   );
@@ -177,16 +183,98 @@ function Hero() {
   );
 }
 
+/* ---------- Braids: what Angel does most ---------- */
+
+function Braids() {
+  return (
+    <section id="braids" className="sheet bg-paper">
+      <Reveal className="mx-auto max-w-[1320px] px-6 pt-28 pb-28 md:px-[6vw] md:pt-36 md:pb-36" threshold={0.12}>
+        {/* Heading, clips, then the menu on phones; menu beside the clips on desktop */}
+        <div className="grid items-start gap-x-16 gap-y-12 md:grid-cols-[1fr_1.05fr] lg:gap-x-24">
+          <div>
+            <h2 className="caps text-[clamp(80px,12vw,200px)] leading-[0.82]">
+              <span className="r-line">
+                <span style={v({ "--i": 0 })}>Braids</span>
+              </span>
+            </h2>
+            <p className="r mt-8 max-w-[30rem] text-[17px] leading-[1.7] text-ash" style={v({ "--i": 1 })}>
+              Braiding is what Angel does most. Every braid is a canvas where creativity meets
+              precision, styled to suit you and built for comfort and longevity, from protective
+              styles to special occasions.
+            </p>
+          </div>
+
+          {/* Angel's braid work: one large arch that stays in view beside the menu */}
+          <div className="r md:sticky md:top-28 md:col-start-2 md:row-span-2 md:row-start-1" style={v({ "--i": 1 })}>
+            <BraidShowcase clips={braidClips} />
+          </div>
+
+          <div>
+            <ul className="r border-t border-char/15" style={v({ "--i": 2 })}>
+              {braidStyles.map((b) => (
+                <li key={b.name} className="group border-b border-char/15 py-5">
+                  <div className="flex items-baseline justify-between gap-6">
+                    <h3 className="caps text-[clamp(26px,2.4vw,36px)] transition-colors duration-200 ease-soft group-hover:text-camel-deep">
+                      {b.name}
+                    </h3>
+                    <p className="shrink-0 text-[15px] tabular-nums">
+                      <span className="text-ash">from </span>
+                      <span className="font-medium">{b.from}</span>
+                    </p>
+                  </div>
+                  {b.tiers && (
+                    <p className="mt-2 text-sm text-ash tabular-nums">
+                      {b.tiers.map(([t, price], i) => (
+                        <span key={t}>
+                          {i > 0 && <span className="mx-2 text-char/30">·</span>}
+                          {t} {price}
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+
+            <div className="r mt-10 flex flex-wrap items-center gap-x-8 gap-y-4" style={v({ "--i": 3 })}>
+              <a
+                href={WHATSAPP_BRAIDS}
+                className="group inline-flex h-14 items-center gap-3 rounded-full bg-char px-8 text-[15px] font-medium text-ivory transition-[background-color,transform] duration-200 ease-soft hover:bg-night active:scale-[0.98]"
+              >
+                Book your braids
+                <Arrow className="transition-transform duration-300 ease-soft group-hover:translate-x-1" />
+              </a>
+              <a href={`${SITE}/pricing`} className="text-[15px] text-ash underline decoration-ash/30 underline-offset-4 transition-colors hover:text-char">
+                Full price list
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <ol className="mt-24 grid gap-10 border-t border-char/15 pt-12 md:mt-32 md:grid-cols-3 md:gap-12">
+          {braidSteps.map(([title, line], i) => (
+            <li key={title} className="r" style={v({ "--i": i })}>
+              <p className="caps text-[40px] text-camel-deep">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="caps mt-3 text-[26px]">{title}</h3>
+              <p className="mt-3 max-w-xs text-[15px] leading-6 text-ash">{line}</p>
+            </li>
+          ))}
+        </ol>
+      </Reveal>
+    </section>
+  );
+}
+
 /* ---------- About ---------- */
 
 function About() {
   const fan = [
-    { id: "3HK2GZ72M6V56HD8FPQCNZTTJ9", label: "Fresh stitch braids", r: "-16deg", y: "0px", zoom: 1, pos: "center" },
+    { id: "05V51YBFSAB22HWW5P2CGN8VNS", label: "3D lash work", r: "-16deg", y: "0px", zoom: 1, pos: "center" },
     { id: "6JHB1K0TP24FT8R2A022EB7XHN", label: "Angel on the way to the studio", r: "0deg", y: "-24px", zoom: 1.62, pos: "center 45%" },
     { id: "2V2GWY576D5G7EK2FV7XBG43MD", label: "The studio's rose wall", r: "16deg", y: "0px", zoom: 1, pos: "15% 40%" },
   ];
   return (
-    <section className="sheet bg-paper">
+    <section className="relative z-10 bg-ivory">
       <Reveal className="relative mx-auto grid max-w-[1320px] items-center gap-16 overflow-hidden px-6 pt-28 pb-32 md:grid-cols-[1.05fr_1fr] md:px-[6vw] md:pt-36 md:pb-40">
         <span
           aria-hidden
@@ -243,7 +331,7 @@ function About() {
 /* ---------- Marquee ---------- */
 
 function Marquee() {
-  const words = ["Braiding", "Makeup", "3D lashes", "Wig installs", "Silk press", "Facials", "Relaxers"];
+  const words = ["Knotless braids", "Boho braids", "Stitch braids", "Fulani braids", "Senegalese twist", "Box braids", "Lashes", "Makeup"];
   const row = (
     <span className="flex shrink-0 items-center">
       {words.map((w) => (
