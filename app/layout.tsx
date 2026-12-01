@@ -17,7 +17,7 @@ const sans = Jost({
 export const metadata: Metadata = {
   title: "AngelB Beauty Studio · Braids in Arlington, TX",
   description:
-    "Angel is a licensed cosmetologist in Arlington, Texas who specializes in braids: knotless, boho, stitch, Fulani, Senegalese twist and box braids. Also lashes, makeup, relaxers and facials.",
+    "Angel is a licensed cosmetologist in Arlington, Texas who specializes in braids: 22 styles including knotless, miracle knotless, boho, stitch, box and Bora braids. Also lashes, makeup, relaxers and facials.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

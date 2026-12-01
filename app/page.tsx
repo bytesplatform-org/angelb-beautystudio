@@ -7,6 +7,8 @@ import { SiteHeader } from "./components/site-header";
 import { SiteFooter } from "./components/site-footer";
 import { FloatingBook } from "./components/floating-book";
 import { BraidShowcase } from "./components/braid-showcase";
+import { BraidPriceList } from "./components/braid-menu";
+import { braidPrice, braidServices, braidsFrom, getBraid } from "./braids";
 import {
   EMAIL,
   INSTAGRAM,
@@ -15,9 +17,6 @@ import {
   WHATSAPP,
   WHATSAPP_BRAIDS,
   bookable,
-  braidClips,
-  braidSteps,
-  braidStyles,
   hours,
   prices,
   services,
@@ -180,13 +179,25 @@ function Hero() {
   );
 }
 
-/* ---------- Braids: what Angel does most ---------- */
+/* ---------- Braids: the braid menu leads the site ---------- */
+
+// Styles featured on the homepage; every style is on /services/braiding
+const featuredBraids = [
+  "small-miracle-knotless",
+  "medium-size-knotless-braid",
+  "small-knotless-using-french-curls",
+  "stich-braid",
+  "medium-bohemian-knotless",
+  "box-braid",
+  "bora-braid",
+  "large-knotless-braid",
+].map((slug) => getBraid(slug)!);
 
 function Braids() {
   return (
     <section id="braids" className="sheet bg-paper">
       <Reveal className="mx-auto max-w-[1320px] px-6 pt-28 pb-28 md:px-[6vw] md:pt-36 md:pb-36" threshold={0.12}>
-        {/* Heading, clips, then the menu on phones; menu beside the clips on desktop */}
+        {/* Heading, photos, then the menu on phones; menu beside the photos on desktop */}
         <div className="grid items-start gap-x-16 gap-y-12 md:grid-cols-[1fr_1.05fr] lg:gap-x-24">
           <div>
             <h2 className="caps text-[clamp(80px,12vw,200px)] leading-[0.82]">
@@ -195,68 +206,32 @@ function Braids() {
               </span>
             </h2>
             <p className="r mt-8 max-w-[30rem] text-[17px] leading-[1.7] text-ash" style={v({ "--i": 1 })}>
-              Braiding is what Angel does most. Every braid is a canvas where creativity meets
-              precision, styled to suit you and built for comfort and longevity, from protective
-              styles to special occasions.
+              {braidServices.length} braiding styles, from {braidPrice({ price: braidsFrom, from: false })}. Each shows
+              how long it takes and the deposit to book.
             </p>
           </div>
 
-          {/* Angel's braid work: one large arch that stays in view beside the menu */}
           <div className="r md:sticky md:top-28 md:col-start-2 md:row-span-2 md:row-start-1" style={v({ "--i": 1 })}>
-            <BraidShowcase clips={braidClips} />
+            <BraidShowcase slides={featuredBraids.filter((b) => b.image).map((b) => ({ src: b.image!, label: b.name }))} />
           </div>
 
-          <div>
-            <ul className="r border-t border-char/15" style={v({ "--i": 2 })}>
-              {braidStyles.map((b) => (
-                <li key={b.name} className="group border-b border-char/15 py-5">
-                  <div className="flex items-baseline justify-between gap-6">
-                    <h3 className="caps text-[clamp(26px,2.4vw,36px)] transition-colors duration-200 ease-soft group-hover:text-camel-deep">
-                      {b.name}
-                    </h3>
-                    <p className="shrink-0 text-[15px] tabular-nums">
-                      <span className="text-ash">from </span>
-                      <span className="font-medium">{b.from}</span>
-                    </p>
-                  </div>
-                  {b.tiers && (
-                    <p className="mt-2 text-sm text-ash tabular-nums">
-                      {b.tiers.map(([t, price], i) => (
-                        <span key={t}>
-                          {i > 0 && <span className="mx-2 text-char/30">·</span>}
-                          {t} {price}
-                        </span>
-                      ))}
-                    </p>
-                  )}
-                </li>
-              ))}
-            </ul>
+          <div className="r" style={v({ "--i": 2 })}>
+            <BraidPriceList items={featuredBraids} />
 
-            <div className="r mt-10 flex flex-wrap items-center gap-x-8 gap-y-4" style={v({ "--i": 3 })}>
-              <a
-                href={WHATSAPP_BRAIDS}
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <Link
+                href="/services/braiding"
                 className="group inline-flex h-14 items-center gap-3 rounded-full bg-char px-8 text-[15px] font-medium text-ivory transition-[background-color,transform] duration-200 ease-soft hover:bg-night active:scale-[0.98]"
               >
-                Book your braids
+                See all {braidServices.length} styles
                 <Arrow className="transition-transform duration-300 ease-soft group-hover:translate-x-1" />
-              </a>
-              <Link href="/pricing" className="text-[15px] text-ash underline decoration-ash/30 underline-offset-4 transition-colors hover:text-char">
-                Full price list
               </Link>
+              <a href={WHATSAPP_BRAIDS} className="text-[15px] text-ash underline decoration-ash/30 underline-offset-4 transition-colors hover:text-char">
+                Book your braids
+              </a>
             </div>
           </div>
         </div>
-
-        <ol className="mt-24 grid gap-10 border-t border-char/15 pt-12 md:mt-32 md:grid-cols-3 md:gap-12">
-          {braidSteps.map(([title, line], i) => (
-            <li key={title} className="r" style={v({ "--i": i })}>
-              <p className="caps text-[40px] text-camel-deep">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="caps mt-3 text-[26px]">{title}</h3>
-              <p className="mt-3 max-w-xs text-[15px] leading-6 text-ash">{line}</p>
-            </li>
-          ))}
-        </ol>
       </Reveal>
     </section>
   );
@@ -328,7 +303,7 @@ function About() {
 /* ---------- Marquee ---------- */
 
 function Marquee() {
-  const words = ["Knotless braids", "Boho braids", "Stitch braids", "Fulani braids", "Senegalese twist", "Box braids", "Lashes", "Makeup"];
+  const words = ["Knotless braids", "Miracle knotless", "Boho knotless", "Stitch braids", "Box braids", "Bora braids", "Highland twist", "Lashes", "Makeup"];
   const row = (
     <span className="flex shrink-0 items-center">
       {words.map((w) => (
@@ -379,7 +354,13 @@ function Services() {
               <span className="caps hollow relative z-10 -mb-[0.45em] block pl-4 text-[clamp(72px,8vw,136px)]">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <Clip id={s.video} label={`${s.name} by Angel`} zoom={s.zoom ?? 1} position={s.position} />
+              {s.video ? (
+                <Clip id={s.video} label={`${s.name} by Angel`} zoom={s.zoom ?? 1} position={s.position} />
+              ) : (
+                <div className="clip">
+                  <Image src={s.image!} alt={s.name} fill sizes="(min-width: 768px) 30vw, 76vw" className="object-cover" style={{ objectPosition: s.position }} />
+                </div>
+              )}
               <div className="mt-6 flex items-start justify-between gap-6">
                 <div>
                   <h3 className="caps text-[clamp(28px,2.4vw,40px)]">{s.name}</h3>
@@ -408,7 +389,7 @@ function Prices() {
         <div className="swatch swatch-grow bg-camel" style={{ left: "calc(66vw - 20vmin)", top: "calc(50svh - 34vmin)", alignItems: "start", paddingTop: "8vmin" }}>
           <div>
             <p className="caps text-[4vmin]">Braids</p>
-            <p className="label mt-2 text-char/70">from $100</p>
+            <p className="label mt-2 text-char/70">from ${braidsFrom}</p>
           </div>
         </div>
         <div className="swatch swatch-out border border-char/10 bg-paper" style={{ left: "calc(66vw - 17vmin)", top: "calc(50svh - 12vmin)", width: "34vmin", alignItems: "start", paddingTop: "7vmin" }}>

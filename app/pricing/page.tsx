@@ -3,14 +3,16 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Arrow } from "../components/booking-form";
 import { BookBand } from "../components/book-band";
-import { Clip, Reveal, SmoothScroll } from "../components/motion";
+import { Reveal, SmoothScroll } from "../components/motion";
+import { BraidPriceList } from "../components/braid-menu";
+import { braidServices } from "../braids";
 import { SiteHeader } from "../components/site-header";
-import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_BRAIDS, braidBasics, braidStyles, menu } from "../data";
+import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_BRAIDS, menu } from "../data";
 
 export const metadata: Metadata = {
   title: "Pricing · AngelB Beauty Studio · Braids in Arlington, TX",
   description:
-    "Angel's full price list: knotless, box, stitch, boho, Fulani and Senegalese braids, plus hair, skincare, nails and body care in Arlington, Texas.",
+    "Angel's full price list: 22 braiding styles including knotless, miracle knotless, boho, stitch, box and Bora braids, plus hair, skincare, nails and body care in Arlington, Texas.",
 };
 
 const v = (vars: Record<string, string | number>) => vars as CSSProperties;
@@ -84,9 +86,10 @@ function JumpBar() {
 /* ---------- Braids: the headline of the menu ---------- */
 
 function BraidsMenu() {
+  const half = Math.ceil(braidServices.length / 2);
   return (
     <section id="braids-menu" className="scroll-mt-36 bg-paper">
-      <Reveal className="mx-auto max-w-[1320px] px-6 py-24 md:px-[6vw] md:py-32" threshold={0.1}>
+      <Reveal className="mx-auto max-w-[1320px] px-6 py-24 md:px-[6vw] md:py-32" threshold={0.05}>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 className="caps text-[clamp(56px,7vw,120px)] leading-[0.86]">
             <span className="r-line">
@@ -94,71 +97,29 @@ function BraidsMenu() {
             </span>
           </h2>
           <p className="r max-w-sm text-[17px] leading-[1.7] text-ash" style={v({ "--i": 1 })}>
-            What Angel does most. Every style is consulted, braided by hand and finished with
-            aftercare tips.
+            {braidServices.length} styles, with how long each takes and the deposit to book.
           </p>
         </div>
 
-        {/* The three core styles, set large */}
-        <ul className="r mt-14 border-t border-char/15" style={v({ "--i": 2 })}>
-          {braidBasics.map(([name, price]) => (
-            <li key={name} className="flex items-baseline gap-4 border-b border-char/15 py-6">
-              <span className="caps text-[clamp(28px,3vw,44px)]">{name}</span>
-              <span aria-hidden className="mx-2 flex-1 -translate-y-2 border-b border-dotted border-char/30" />
-              <span className="caps text-[clamp(28px,3vw,44px)] tabular-nums">{price}</span>
-            </li>
-          ))}
-        </ul>
-
-        {/* A braid clip beside the four tiered styles */}
-        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          <div className="r md:col-span-2 lg:col-span-1 lg:row-span-2" style={v({ "--i": 0 })}>
-            <Clip
-              id="5EWKW492NJGF5CWYCWHQ7N4NM8"
-              label="Boho braids by Angel"
-              position="center 30%"
-              className="aspect-[4/5] rounded-t-[999px] rounded-b-2xl lg:aspect-auto lg:h-full lg:min-h-[560px]"
-            />
-          </div>
-          {braidStyles
-            .filter((b) => b.tiers)
-            .map((b, i) => (
-              <article
-                key={b.name}
-                className="r flex flex-col rounded-2xl border border-char/10 bg-ivory p-7 md:p-8"
-                style={v({ "--i": i + 1 })}
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="caps text-[30px] leading-none">{b.name}</h3>
-                  <p className="text-right text-sm text-ash">
-                    from
-                    <span className="caps mt-1 block text-[30px] leading-none text-char tabular-nums">{b.from}</span>
-                  </p>
-                </div>
-                <ul className="mt-auto pt-10">
-                  {b.tiers!.map(([tier, price]) => (
-                    <li key={tier} className="flex items-baseline border-t border-char/10 py-3 text-base">
-                      <span>{tier}</span>
-                      <span aria-hidden className="mx-3 flex-1 -translate-y-1 border-b border-dotted border-char/25" />
-                      <span className="font-medium tabular-nums">{price}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
+        <div className="r mt-14 grid gap-x-16 md:grid-cols-2" style={v({ "--i": 2 })}>
+          <BraidPriceList items={braidServices.slice(0, half)} />
+          <BraidPriceList items={braidServices.slice(half)} />
         </div>
 
         <div className="r mt-12 flex flex-wrap items-center gap-x-8 gap-y-4" style={v({ "--i": 3 })}>
-          <a
-            href={WHATSAPP_BRAIDS}
+          <Link
+            href="/services/braiding"
             className="group inline-flex h-14 items-center gap-3 rounded-full bg-char px-8 text-[15px] font-medium text-ivory transition-[background-color,transform] duration-200 ease-soft hover:bg-night active:scale-[0.98]"
           >
-            Book your braids
+            Every style with photos and details
             <Arrow className="transition-transform duration-300 ease-soft group-hover:translate-x-1" />
-          </a>
-          <Link href="/#braids" className="text-[15px] text-ash underline decoration-ash/30 underline-offset-4 transition-colors hover:text-char">
-            See Angel’s braid work
           </Link>
+          <a
+            href={WHATSAPP_BRAIDS}
+            className="text-[15px] text-ash underline decoration-ash/30 underline-offset-4 transition-colors hover:text-char"
+          >
+            Book your braids
+          </a>
         </div>
       </Reveal>
     </section>

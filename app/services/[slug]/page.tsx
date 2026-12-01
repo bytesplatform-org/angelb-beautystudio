@@ -3,11 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { BookBand } from "../../components/book-band";
-import { BraidShowcase } from "../../components/braid-showcase";
+import { BraidCard } from "../../components/braid-menu";
+import { braidServices } from "../../braids";
+import Image from "next/image";
 import { Arrow } from "../../components/booking-form";
 import { Clip, Reveal, SmoothScroll } from "../../components/motion";
 import { SiteHeader } from "../../components/site-header";
-import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP, braidBasics, braidClips, braidStyles } from "../../data";
+import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP } from "../../data";
 import { getService, servicesContent, type ServiceContent } from "../../services-content";
 
 const v = (vars: Record<string, string | number>) => vars as CSSProperties;
@@ -41,9 +43,15 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <SiteHeader phone={PHONE_DISPLAY} phoneHref={PHONE_TEL} />
       <main className="bg-ivory">
         <Hero s={s} book={book} />
-        <Personal s={s} />
-        <IdealAndSteps s={s} />
-        {isBraids ? <BraidPrices book={book} /> : <Prices s={s} book={book} />}
+        {isBraids ? (
+          <BraidCatalog />
+        ) : (
+          <>
+            <Personal s={s} />
+            <IdealAndSteps s={s} />
+            <Prices s={s} book={book} />
+          </>
+        )}
         <OtherServices current={s.slug} />
         <BookBand whatsapp={book} />
       </main>
@@ -98,7 +106,13 @@ function Hero({ s, book }: { s: ServiceContent; book: string }) {
 
       <div className="relative min-h-[72svh] overflow-hidden bg-camel md:min-h-0">
         <div className="service-arch absolute bottom-0 left-1/2 w-[min(76vw,30rem)] -translate-x-1/2 md:w-[min(30vw,48svh)]">
-          <Clip id={clip.id} label={clip.label} position={clip.position} zoom={clip.zoom ?? 1} priority className="h-full w-full" />
+          {s.heroImage ? (
+            <div className="clip h-full w-full">
+              <Image src={s.heroImage} alt={s.name} fill priority sizes="(min-width: 768px) 30vw, 76vw" className="object-cover" />
+            </div>
+          ) : (
+            <Clip id={clip.id} label={clip.label} position={clip.position} zoom={clip.zoom ?? 1} priority className="h-full w-full" />
+          )}
         </div>
       </div>
     </section>
@@ -164,52 +178,22 @@ function IdealAndSteps({ s }: { s: ServiceContent }) {
 
 /* ---------- Prices ---------- */
 
-function BraidPrices({ book }: { book: string }) {
+/** Braiding: every style from the braid menu, with photo, price, time, deposit and description */
+function BraidCatalog() {
   return (
-    <section className="bg-paper">
-      <Reveal className="mx-auto grid max-w-[1320px] items-start gap-14 px-6 py-24 md:grid-cols-[1fr_1.05fr] md:gap-20 md:px-[6vw] md:py-32" threshold={0.1}>
-        <div>
-          <h2 className="r caps text-[clamp(40px,4.4vw,72px)]">Braid prices</h2>
-          <ul className="r mt-10 border-t border-char/15" style={v({ "--i": 1 })}>
-            {braidBasics.map(([name, price]) => (
-              <li key={name} className="flex items-baseline border-b border-char/15 py-5">
-                <span className="caps text-[clamp(22px,2vw,30px)]">{name}</span>
-                <span aria-hidden className="mx-3 flex-1 -translate-y-1 border-b border-dotted border-char/30" />
-                <span className="font-medium tabular-nums">{price}</span>
-              </li>
-            ))}
-            {braidStyles
-              .filter((b) => b.tiers)
-              .map((b) => (
-                <li key={b.name} className="border-b border-char/15 py-5">
-                  <div className="flex items-baseline">
-                    <span className="caps text-[clamp(22px,2vw,30px)]">{b.name}</span>
-                    <span aria-hidden className="mx-3 flex-1 -translate-y-1 border-b border-dotted border-char/30" />
-                    <span className="tabular-nums">
-                      <span className="text-ash">from </span>
-                      <span className="font-medium">{b.from}</span>
-                    </span>
-                  </div>
-                  <p className="mt-2 text-sm text-ash tabular-nums">
-                    {b.tiers!.map(([t, p], i) => (
-                      <span key={t}>
-                        {i > 0 && <span className="mx-2 text-char/30">·</span>}
-                        {t} {p}
-                      </span>
-                    ))}
-                  </p>
-                </li>
-              ))}
-          </ul>
-          <div className="r mt-10 flex flex-wrap items-center gap-x-8 gap-y-4" style={v({ "--i": 2 })}>
-            <BookButton href={book} label="Book your braids" />
-            <Link href="/pricing" className="text-[15px] text-ash underline decoration-ash/30 underline-offset-4 transition-colors hover:text-char">
-              Full price list
-            </Link>
-          </div>
+    <section className="relative z-10 bg-paper">
+      <Reveal className="mx-auto max-w-[1320px] px-6 py-24 md:px-[6vw] md:py-32" threshold={0.02}>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <h2 className="r caps text-[clamp(40px,4.4vw,72px)]">Every style</h2>
+          <p className="r text-[15px] text-ash" style={v({ "--i": 1 })}>
+            A + means a starting price
+          </p>
         </div>
-        <div className="r md:sticky md:top-28" style={v({ "--i": 1 })}>
-          <BraidShowcase clips={braidClips} />
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {/* The prep service has several options, so it goes last where its height doesn't leave gaps */}
+          {[...braidServices.filter((b) => !b.options), ...braidServices.filter((b) => b.options)].map((b, i) => (
+            <BraidCard key={b.slug} b={b} i={i} />
+          ))}
         </div>
       </Reveal>
     </section>
@@ -276,11 +260,11 @@ function OtherServices({ current }: { current: string }) {
                 <span className="block aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-xl bg-camel-deep">
                   {/* eslint-disable-next-line @next/next/no-img-element -- poster frames are already sized for this */}
                   <img
-                    src={`/media/${o.clips[0].id}.jpg`}
+                    src={o.heroImage ?? `/media/${o.clips[0].id}.jpg`}
                     alt=""
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 ease-soft group-hover:scale-105"
-                    style={{ objectPosition: o.clips[0].position, scale: o.clips[0].zoom ?? 1 }}
+                    style={o.heroImage ? undefined : { objectPosition: o.clips[0].position, scale: o.clips[0].zoom ?? 1 }}
                   />
                 </span>
                 <span className="mt-4 flex items-center justify-between gap-3">

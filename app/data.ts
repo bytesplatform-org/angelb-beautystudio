@@ -1,4 +1,7 @@
 // Content taken from angelb-beautystudio.com (captured 2026-12-01).
+// Braiding content and pricing live in ./braids.ts.
+
+import { braidPrice, braidServices, getBraid } from "./braids";
 
 export const SITE = "https://angelb-beautystudio.com";
 export const PHONE_DISPLAY = "(682) 256-5664";
@@ -9,11 +12,20 @@ export const EMAIL = "angelfolly5050@yahoo.com";
 export const INSTAGRAM = "https://instagram.com/angelb_beautystudio";
 export const TIKTOK = "https://www.tiktok.com/@angelb_beautystudio0";
 
-export const services = [
+export const services: {
+  name: string;
+  line: string;
+  /** Angel's clip, or a photo when there is no clip */
+  video?: string;
+  image?: string;
+  position: string;
+  zoom?: number;
+  href: string;
+}[] = [
   {
     name: "Braiding",
-    line: "Box, knotless, stitch, Senegalese, boho and Fulani. Protective styles built for comfort and to last.",
-    video: "5EWKW492NJGF5CWYCWHQ7N4NM8",
+    line: "Knotless, miracle knotless, boho, stitch, box, Bora and more: 22 styles in all.",
+    image: "/media/braids/medium-bohemian-knotless.jpg",
     position: "center 30%",
     href: "/services/braiding",
   },
@@ -51,14 +63,18 @@ export const services = [
 export const prices: { group: string; items: [string, string][] }[] = [
   {
     group: "Braids",
+    // A selection from the braid menu; the full list is on /pricing and /services/braiding
     items: [
-      ["Stitch braids", "$100+"],
-      ["Box braids", "$120+"],
-      ["Fulani braids", "$120+"],
-      ["Senegalese twist", "$120+"],
-      ["Knotless braids", "$140+"],
-      ["Boho braids", "$150+"],
-    ],
+      "large-knotless-braid",
+      "medium-miracle-knotless",
+      "medium-size-knotless-braid",
+      "stich-braid",
+      "box-braid",
+      "medium-bohemian-knotless",
+    ].map((slug) => {
+      const b = getBraid(slug)!;
+      return [b.name, braidPrice(b)] as [string, string];
+    }),
   },
   {
     group: "Hair",
@@ -93,12 +109,7 @@ export const hours: [string, string][] = [
 ];
 
 export const bookable = [
-  "Knotless braids",
-  "Boho braids",
-  "Stitch braids",
-  "Fulani braids",
-  "Senegalese twist",
-  "Box braids",
+  ...braidServices.map((b) => b.name),
   "Makeup",
   "3D lashes",
   "Beauty transformation",
@@ -120,68 +131,9 @@ export const servicePages: { name: string; href: string }[] = [
   { name: "Facial", href: "/services/arlington-facial-treatment" },
 ];
 
-// Braids lead the site: Angel does most of her business with them.
-export const braidStyles: { name: string; from: string; tiers?: [string, string][] }[] = [
-  { name: "Knotless braids", from: "$140" },
-  {
-    name: "Boho braids",
-    from: "$150",
-    tiers: [
-      ["Bohemian style", "$150"],
-      ["Loose & soft", "$170"],
-      ["Trendy", "$190"],
-    ],
-  },
-  {
-    name: "Stitch braids",
-    from: "$100",
-    tiers: [
-      ["Clean", "$100"],
-      ["Neat", "$120"],
-      ["Stylish", "$150"],
-    ],
-  },
-  {
-    name: "Fulani braids",
-    from: "$120",
-    tiers: [
-      ["Traditional", "$120"],
-      ["Modern", "$140"],
-      ["Stylish", "$160"],
-    ],
-  },
-  {
-    name: "Senegalese twist",
-    from: "$120",
-    tiers: [
-      ["Classic", "$120"],
-      ["Trendy", "$140"],
-      ["Protective", "$160"],
-    ],
-  },
-  { name: "Box braids", from: "$120" },
-];
-
-export const braidSteps: [string, string][] = [
-  ["Consultation", "We talk through your hair type, the style you want and how long you want it to last."],
-  ["Braiding session", "Angel braids with care and attention, for a neat, comfortable, long-lasting style."],
-  ["Aftercare", "You leave with simple guidance to keep your braids fresh between appointments."],
-];
-
-export const braidClips = [
-  { id: "3HK2GZ72M6V56HD8FPQCNZTTJ9", label: "Stitch braids", position: "center 35%" },
-  { id: "5EWKW492NJGF5CWYCWHQ7N4NM8", label: "Boho braids", position: "center 30%" },
-  { id: "2VHSSP6WEP09XFTKYNSEM75194", label: "The finished look", position: "center 20%" },
-];
-
 // Full menu for the pricing page, from her current pricing page.
 // Relaxer comes from her relaxer service page; it is not on the old price list.
-export const braidBasics: [string, string][] = [
-  ["Box braids", "$120+"],
-  ["Knotless braids", "$140+"],
-  ["Stitch braids", "$100+"],
-];
-
+// Braids are not here: see braidServices in ./braids.ts.
 export const menu: { id: string; group: string; items: [string, string][] }[] = [
   {
     id: "hair",

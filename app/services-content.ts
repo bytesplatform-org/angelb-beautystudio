@@ -12,7 +12,9 @@ export type ServiceContent = {
   steps: [string, string][];
   /** Clips from her media, first one is the hero */
   clips: { id: string; label: string; position: string; zoom?: number }[];
-  /** Prices shown on the page; braids pull the full braid menu instead */
+  /** A photo for the hero instead of a clip (braiding uses the braid menu photos) */
+  heroImage?: string;
+  /** Prices shown on the page; braiding shows the full braid menu from ./braids instead */
   prices?: [string, string][];
   bookLabel: string;
   whatsappText: string;
@@ -20,31 +22,17 @@ export type ServiceContent = {
 
 export const servicesContent: ServiceContent[] = [
   {
+    // Braiding content and prices come only from ./braids (see that file)
     slug: "braiding",
     name: "Braiding",
-    headline: "Transform your look with expert braiding",
-    lead: "Braiding is what Angel does most: knotless, boho, stitch, Fulani, Senegalese twist and box braids, built for comfort and to last.",
-    personalTitle: "A more personal way to embrace your style",
-    paragraphs: [
-      "Every braid is a canvas where creativity meets precision. I focus on crafting styles that highlight your unique beauty while providing comfort and longevity. The art of braiding is not just about hair; it’s about expressing personality and confidence.",
-      "This service is designed for those who appreciate both tradition and innovation in their hairstyles. Whether you want a classic design or a contemporary twist, I tailor each braid to suit your lifestyle and preferences.",
-    ],
-    idealFor: [
-      "Clients seeking intricate and lasting braid styles",
-      "Those wanting protective hairstyles",
-      "Individuals preparing for special occasions",
-      "Anyone eager to refresh their everyday look",
-    ],
-    steps: [
-      ["Consultation", "To understand your hair type and style goals."],
-      ["Braiding session", "Personalized braiding with care and attention."],
-      ["Aftercare", "Guidance to maintain your style."],
-    ],
-    clips: [
-      { id: "5EWKW492NJGF5CWYCWHQ7N4NM8", label: "Boho braids by Angel", position: "center 30%" },
-      { id: "3HK2GZ72M6V56HD8FPQCNZTTJ9", label: "Stitch braids by Angel", position: "center 35%" },
-      { id: "2VHSSP6WEP09XFTKYNSEM75194", label: "A finished braided look", position: "center 20%" },
-    ],
+    headline: "22 braiding styles, each with its price, time and deposit",
+    lead: "Knotless, miracle knotless, boho, stitch, box, Bora, highland twist and more.",
+    personalTitle: "",
+    paragraphs: [],
+    idealFor: [],
+    steps: [],
+    clips: [],
+    heroImage: "/media/braids/full-medium-boho-knotless.jpg",
     bookLabel: "Book your braids",
     whatsappText: "Hi Angel, I'd like to book braids.",
   },
