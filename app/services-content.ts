@@ -199,7 +199,7 @@ export const servicesContent: ServiceContent[] = [
       ["Finishing care", "Suitable finishing products and aftercare guidance."],
     ],
     clips: [
-      { id: "3VNQH3ZRSDAGTS405BFCQN39NT", label: "Angel giving a facial", position: "62% 30%", zoom: 1.2 },
+      { id: "facial-tiktok", label: "A facial at AngelB Beauty Studio", position: "center 40%" },
     ],
     prices: [
       ["Facials", "$60"],

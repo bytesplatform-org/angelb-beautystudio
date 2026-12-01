@@ -60,9 +60,8 @@ export const services: {
   {
     name: "Facials",
     line: "A custom facial to cleanse, hydrate, and refresh your skin.",
-    video: "3VNQH3ZRSDAGTS405BFCQN39NT",
-    position: "62% 30%",
-    zoom: 1.2,
+    video: "facial-tiktok",
+    position: "center 40%",
     href: "/services/arlington-facial-treatment",
   },
   {
