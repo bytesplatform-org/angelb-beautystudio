@@ -392,6 +392,21 @@ body {
   }
 }
 
+/* Service pages: her work in an arch rising from the bottom of the camel half */
+.service-arch {
+  top: 12%;
+  overflow: hidden;
+  border-radius: 999px 999px 0 0;
+  transform-origin: 50% 100%;
+  animation: figure-in 1.4s var(--ease-soft) both;
+  animation-delay: calc(var(--d) + 0.15s);
+}
+@media (min-width: 768px) {
+  .service-arch {
+    top: 20svh;
+  }
+}
+
 /* ---------- Fan of clips ---------- */
 
 .fan {
@@ -534,6 +549,7 @@ body {
   .hero-camel,
   .hero-ghost,
   .hero-figure,
+  .service-arch,
   .hero-word span,
   .hero-sub,
   .hero-in,
