@@ -14,6 +14,8 @@ export type ServiceContent = {
   clips: { id: string; label: string; position: string; zoom?: number }[];
   /** A photo for the hero instead of a clip (braiding uses the braid menu photos) */
   heroImage?: string;
+  /** Separate treatments on one page, each with its own description, price and booking */
+  sections?: { name: string; description: string; price?: string; points: string[]; whatsappText: string }[];
   /** Areas or options offered, listed when there are no prices yet */
   areas?: string[];
   /** Prices shown on the page; braiding shows the full braid menu from ./braids instead */
@@ -113,30 +115,67 @@ export const servicesContent: ServiceContent[] = [
     whatsappText: "Hi Angel, I'd like to book a beauty transformation.",
   },
   {
-    slug: "hair-relaxer-arlington",
-    name: "Hair Relaxer",
-    headline: "A personalized relaxer for smoother, more manageable hair",
-    lead: "Customized texture control, healthy-looking shine, and a finish styled to suit your everyday routine.",
-    personalTitle: "A more personal way to enjoy smoother hair",
+    // Was "Hair Relaxer" at /services/hair-relaxer-arlington (redirected in next.config.ts).
+    // Relaxer text and price are hers; the perm and color sections are new and need Angel's review.
+    slug: "hair-treatments",
+    name: "Hair Treatments",
+    headline: "Relaxers, perms and color, tailored to your hair",
+    lead: "Each treatment starts with a consultation on your hair history and the finish you want.",
+    personalTitle: "A more personal way to care for your hair",
     paragraphs: [
-      "I begin with a consultation to understand your texture, styling habits, and desired level of smoothness. Your hair and scalp are considered before I select an approach that supports a comfortable, polished appointment. The service is performed with careful sectioning and attention to timing for an even, refined result.",
-      "After processing, I cleanse and condition the hair before styling it to reveal the finished texture. I can also share practical guidance for maintaining softness, manageability, and a healthy-looking appearance between visits.",
+      "I begin with a consultation to understand your hair history, texture, and the result you want. Your hair and scalp are considered before I select an approach, and every treatment is performed with careful sectioning and attention to timing for an even, refined result.",
+      "Afterwards I cleanse, condition, and style your hair, and share practical guidance for keeping it soft, manageable, and healthy-looking between visits.",
     ],
     idealFor: [
       "Clients seeking smoother, more manageable hair",
-      "Guests maintaining an established relaxer routine",
-      "Anyone wanting a polished foundation for styling",
-      "Clients who value personalized hair care guidance",
+      "Anyone wanting added curl, wave or body",
+      "Clients ready for a new color or a refreshed shade",
+      "Guests maintaining an established treatment routine",
     ],
     steps: [
       ["Consultation", "We discuss your hair history, goals, and preferred finish."],
-      ["Relaxer service", "I apply and process the relaxer with careful attention to your hair and scalp."],
+      ["Treatment", "Your relaxer, perm or color, applied and processed with care for your hair and scalp."],
       ["Finish and care", "I cleanse, condition, style, and explain simple maintenance."],
     ],
     clips: [{ id: "2V2GWY576D5G7EK2FV7XBG43MD", label: "Angel's studio", position: "15% 40%" }],
-    prices: [["Relaxer appointment", "$70"]],
-    bookLabel: "Book your relaxer",
-    whatsappText: "Hi Angel, I'd like to book a hair relaxer.",
+    sections: [
+      {
+        name: "Hair relaxer",
+        price: "$70",
+        description:
+          "A personalized relaxer for smoother, more manageable hair: customized texture control, healthy-looking shine, and a finish styled to suit your everyday routine.",
+        points: [
+          "Consultation on your hair history, goals, and preferred finish",
+          "Careful application and processing, with attention to your hair and scalp",
+          "Cleanse, condition, style, and simple maintenance tips",
+        ],
+        whatsappText: "Hi Angel, I'd like to book a hair relaxer.",
+      },
+      {
+        name: "Hair perm",
+        description:
+          "Lasting curl, wave or body, set to the size and shape you want and suited to your hair's texture and condition.",
+        points: [
+          "Consultation on the curl or wave you want",
+          "Perm solution applied and timed for your hair",
+          "Neutralized, conditioned, and styled, with care tips",
+        ],
+        whatsappText: "Hi Angel, I'd like to book a hair perm.",
+      },
+      {
+        name: "Hair color",
+        description:
+          "From a fresh all-over shade to a root touch-up or a bold new look, with color chosen together to suit you.",
+        points: [
+          "Consultation on your shade and goals",
+          "Color applied and processed with care for your hair and scalp",
+          "Rinsed, conditioned, and styled, with tips to keep your color fresh",
+        ],
+        whatsappText: "Hi Angel, I'd like to book hair color.",
+      },
+    ],
+    bookLabel: "Book a hair treatment",
+    whatsappText: "Hi Angel, I'd like to book a hair treatment.",
   },
   {
     slug: "arlington-facial-treatment",

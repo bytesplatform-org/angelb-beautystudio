@@ -455,7 +455,7 @@ body {
 /* ---------- Services: vertical scroll, horizontal travel ---------- */
 
 .svc {
-  height: 480svh;
+  height: 540svh;
 }
 .svc-frame {
   position: sticky;

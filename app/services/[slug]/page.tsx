@@ -47,9 +47,10 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <BraidCatalog />
         ) : (
           <>
+            {s.sections && <Sections s={s} />}
             <Personal s={s} />
             <IdealAndSteps s={s} />
-            <Prices s={s} book={book} />
+            {!s.sections && <Prices s={s} book={book} />}
           </>
         )}
         <OtherServices current={s.slug} />
@@ -76,7 +77,7 @@ function Hero({ s, book }: { s: ServiceContent; book: string }) {
         <h1
           className={`hero-in caps mt-6 leading-[0.88] ${
             // Long words like "Transformations" need a smaller size to fit their half
-            s.name.split(" ").some((w) => w.length > 10)
+            s.name.split(" ").some((w) => w.length >= 10)
               ? "text-[clamp(30px,8.2vw,44px)] md:text-[clamp(40px,4vw,76px)]"
               : "text-[clamp(56px,7.4vw,136px)]"
           }`}
@@ -123,6 +124,48 @@ function Hero({ s, book }: { s: ServiceContent; book: string }) {
           )}
         </div>
       </div>
+    </section>
+  );
+}
+
+/* ---------- Separate treatments on one page (hair treatments) ---------- */
+
+function Sections({ s }: { s: ServiceContent }) {
+  return (
+    <section className="relative z-10 bg-paper">
+      <Reveal className="mx-auto max-w-[1320px] px-6 py-24 md:px-[6vw] md:py-32" threshold={0.1}>
+        <h2 className="r caps text-[clamp(40px,4.4vw,72px)]">Treatments</h2>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {s.sections!.map((t, i) => (
+            <article
+              key={t.name}
+              id={t.name.toLowerCase().replace(/\s+/g, "-")}
+              className="r flex scroll-mt-28 flex-col rounded-2xl border border-char/10 bg-ivory p-7 md:p-8"
+              style={v({ "--i": i + 1 })}
+            >
+              <p className="caps text-[40px] leading-none text-camel-deep">{String(i + 1).padStart(2, "0")}</p>
+              <div className="mt-6 flex items-baseline justify-between gap-4">
+                <h3 className="caps text-[30px] leading-none">{t.name}</h3>
+                <p className={`shrink-0 tabular-nums ${t.price ? "caps text-[28px] leading-none" : "text-sm text-ash"}`}>
+                  {t.price ?? "Price on request"}
+                </p>
+              </div>
+              <p className="mt-5 text-[15px] leading-[1.7] text-ash">{t.description}</p>
+              <ul className="mt-6 grid gap-3 border-t border-char/10 pt-5 text-[15px]">
+                {t.points.map((pt) => (
+                  <li key={pt} className="flex gap-3">
+                    <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-camel-deep" />
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto pt-8">
+                <BookButton href={`${WHATSAPP}?text=${encodeURIComponent(t.whatsappText)}`} label="Book this treatment" />
+              </div>
+            </article>
+          ))}
+        </div>
+      </Reveal>
     </section>
   );
 }

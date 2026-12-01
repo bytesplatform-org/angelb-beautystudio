@@ -114,6 +114,7 @@ export const braidServices: BraidService[] = [
     deposit: 16,
     description:
       "Get your Miracle Knotless Braids started professionally with clean, crisp, and precise parting! Perfect for DIY clients who want a neat foundation and prefer to complete their hair installation themselves.",
+    image: "/media/braids/miracle-knotless-prep-and-foundation-services-small-medium-s-m.jpg",
     options: [
       {
         name: "Pre-Parting Only",
@@ -254,6 +255,7 @@ export const braidServices: BraidService[] = [
     deposit: 20,
     description:
       "Our Kids knotless braid service offers a sleek and stylish look without the hassle of knots. Perfect for active children who want a trendy hairstyle.",
+    image: "/media/braids/kids-knotless-braid.jpg",
   },
   {
     slug: "large-knotless-braid",
@@ -275,6 +277,7 @@ export const braidServices: BraidService[] = [
     deposit: 20,
     description:
       "Our single braid service offers a sleek and stylish look, perfect for those wanting a simple yet chic hairstyle. Enjoy a fresh and modern look with our expert braiding technique.",
+    image: "/media/braids/single-braid.jpg",
   },
   {
     slug: "small-bohemian-knotless-braids",

@@ -6,6 +6,12 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  async redirects() {
+    return [
+      // "Hair Relaxer" became "Hair Treatments"; keep the old address (and search results) working
+      { source: "/services/hair-relaxer-arlington", destination: "/services/hair-treatments", permanent: true },
+    ];
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {
