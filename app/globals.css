@@ -137,7 +137,7 @@ body {
 /* ---------- Hero ---------- */
 
 .hero {
-  /* Figure height and bottom, title top; the cut-out is 664 × 1598.
+  /* Figure height and bottom, title top; the cut-out is 755 × 1196.
      Phones: title at the top, Angel standing below it down to the bottom edge */
   --fh: 62svh;
   --fb: 0px;
@@ -196,9 +196,8 @@ body {
   left: 50%;
   bottom: var(--fb);
   height: var(--fh);
-  aspect-ratio: 664 / 1598;
-  /* Her body fills the left 80% of the cut-out (her hand reaches right), so centre the body */
-  translate: -40% 0;
+  aspect-ratio: 755 / 1196;
+  translate: -50% 0;
   transform-origin: 50% 100%;
   animation: figure-in 1.6s var(--ease-soft) both;
   animation-delay: calc(var(--d) + 0.1s);
@@ -235,7 +234,7 @@ body {
   display: flex;
   justify-content: center;
   /* The words sit either side of Angel, tucking just behind her */
-  gap: calc(var(--fh) * 0.4155 * 0.76);
+  gap: calc(var(--fh) * 0.631 * 0.84);
   font-family: var(--font-serif);
   font-weight: 500;
   font-size: clamp(56px, min(9.6vw, 17svh), 176px);

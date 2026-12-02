@@ -164,11 +164,11 @@ function Hero() {
         <HeroTitle />
         <div className="hero-figure">
           <Image
-            src="/media/angel.png"
+            src="/media/angel-front.png"
             alt="Angel, owner of AngelB Beauty Studio, in a leopard print suit"
-            width={664}
-            height={1598}
-            sizes="(min-width: 768px) 37svh, 24svh"
+            width={755}
+            height={1196}
+            sizes="(min-width: 768px) 56svh, 40svh"
             priority
           />
         </div>
