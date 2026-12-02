@@ -56,6 +56,7 @@ const mobileLinks: [string, string][] = [
   ["Home", "/#top"],
   ["Braids", "/#braids"],
   ["Pricing", "/pricing"],
+  ["Results", "/results"],
   ["Book", "/#book"],
 ];
 
@@ -276,6 +277,9 @@ export function SiteHeader({ phone, phoneHref }: { phone: string; phoneHref: str
           <ServicesMenu />
           <Link href="/pricing" className={underline}>
             Pricing
+          </Link>
+          <Link href="/results" className={underline}>
+            Results
           </Link>
           <Link href="/#book" className={underline}>
             Book
