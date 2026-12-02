@@ -14,6 +14,10 @@ export type ServiceContent = {
   clips: { id: string; label: string; position: string; zoom?: number }[];
   /** A photo for the hero instead of a clip (braiding uses the braid menu photos) */
   heroImage?: string;
+  /** Where to aim the crop of the hero photo */
+  heroPosition?: string;
+  /** Credit line for a licensed hero photo */
+  heroCredit?: { text: string; href: string };
   /** Separate treatments on one page, each with its own description, price and booking */
   sections?: { name: string; description: string; price?: string; points: string[]; whatsappText: string }[];
   /** Areas or options offered, listed when there are no prices yet */
@@ -261,7 +265,13 @@ servicesContent.push({
     ["Aftercare", "Soothing care for your skin and tips to keep it smooth."],
   ],
   clips: [],
-  heroImage: "/media/waxing.svg",
+  heroImage: "/media/waxing.jpg",
+  heroPosition: "40% center",
+  // Licensed CC BY 2.0: the photographer must be credited wherever it is shown
+  heroCredit: {
+    text: "Photo: Shixart1985, CC BY 2.0",
+    href: "https://commons.wikimedia.org/w/index.php?curid=194784492",
+  },
   areas: [
     "Full body",
     "Full legs",

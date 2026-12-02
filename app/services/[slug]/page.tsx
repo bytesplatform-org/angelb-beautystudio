@@ -106,6 +106,14 @@ function Hero({ s, book }: { s: ServiceContent; book: string }) {
       </div>
 
       <div className="relative min-h-[72svh] overflow-hidden bg-camel md:min-h-0">
+        {s.heroCredit && (
+          <a
+            href={s.heroCredit.href}
+            className="absolute right-4 bottom-3 z-10 rounded-full bg-paper/80 px-3 py-1 text-[11px] text-ash backdrop-blur-sm transition-colors hover:text-char"
+          >
+            {s.heroCredit.text}
+          </a>
+        )}
         <div className="service-arch absolute bottom-0 left-1/2 w-[min(76vw,30rem)] -translate-x-1/2 md:w-[min(30vw,48svh)]">
           {s.heroImage ? (
             <div className="clip h-full w-full">
@@ -117,6 +125,7 @@ function Hero({ s, book }: { s: ServiceContent; book: string }) {
                 unoptimized={s.heroImage.endsWith(".svg")}
                 sizes="(min-width: 768px) 30vw, 76vw"
                 className="object-cover"
+                style={{ objectPosition: s.heroPosition ?? "center" }}
               />
             </div>
           ) : (
@@ -329,7 +338,11 @@ function OtherServices({ current }: { current: string }) {
                     alt=""
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 ease-soft group-hover:scale-105"
-                    style={o.heroImage ? undefined : { objectPosition: o.clips[0].position, scale: o.clips[0].zoom ?? 1 }}
+                    style={
+                      o.heroImage
+                        ? { objectPosition: o.heroPosition ?? "center" }
+                        : { objectPosition: o.clips[0].position, scale: o.clips[0].zoom ?? 1 }
+                    }
                   />
                 </span>
                 <span className="mt-4 flex items-center justify-between gap-3">

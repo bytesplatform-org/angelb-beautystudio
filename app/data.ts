@@ -82,8 +82,8 @@ export const services: {
   {
     name: "Waxing",
     line: "Full body, legs, arms, underarms, back and face.",
-    image: "/media/waxing.svg",
-    position: "center",
+    image: "/media/waxing.jpg",
+    position: "40% center",
     href: "/services/waxing",
   },
 ];
