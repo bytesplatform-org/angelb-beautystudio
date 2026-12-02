@@ -60,7 +60,7 @@ export const servicesContent: ServiceContent[] = [
       ["Application", "Customized makeup application with professional products."],
       ["Lasting look", "Tips for maintaining your look throughout the day."],
     ],
-    clips: [{ id: "2VHSSP6WEP09XFTKYNSEM75194", label: "Makeup by Angel", position: "center 20%" }],
+    clips: [{ id: "makeup-tiktok", label: "Makeup by Angel", position: "center 30%" }],
     bookLabel: "Book your makeup",
     whatsappText: "Hi Angel, I'd like to book makeup.",
   },

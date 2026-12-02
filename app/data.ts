@@ -39,8 +39,8 @@ export const services: {
   {
     name: "Makeup",
     line: "Subtle or bold, for brides, events, photoshoots and everyday polish.",
-    video: "2VHSSP6WEP09XFTKYNSEM75194",
-    position: "center 20%",
+    video: "makeup-tiktok",
+    position: "center 30%",
     href: "/services/makeup-artistry",
   },
   {
