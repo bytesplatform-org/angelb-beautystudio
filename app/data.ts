@@ -108,12 +108,10 @@ export const prices: { group: string; items: [string, string][] }[] = [
     ],
   },
   {
-    group: "Skin and nails",
+    group: "Skincare",
     items: [
-      ["Manicure", "$35"],
-      ["Gel nails", "$45"],
-      ["Acrylics", "$50"],
       ["Facial", "$60"],
+      ["Hydration", "$65"],
       ["Skincare treatment", "$75"],
       ["Glow treatment", "$85"],
     ],
