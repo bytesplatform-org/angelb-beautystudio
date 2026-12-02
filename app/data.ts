@@ -19,6 +19,13 @@ export const TIKTOK = "https://www.tiktok.com/@angelb_beautystudio0";
 // the homepage braid arch, the services carousel and the Braiding page hero
 export const braidVideo = { id: "braids-tiktok", label: "Knotless braids by Angel", position: "center 40%" };
 
+// The three braid clips that rotate in the homepage braids section
+export const braidClips = [
+  { id: "3HK2GZ72M6V56HD8FPQCNZTTJ9", label: "Stitch braids", position: "center 35%" },
+  { id: "5EWKW492NJGF5CWYCWHQ7N4NM8", label: "Boho braids", position: "center 30%" },
+  { id: "makeup-tiktok", label: "The finished look", position: "center 30%" },
+];
+
 export const services: {
   name: string;
   line: string;
