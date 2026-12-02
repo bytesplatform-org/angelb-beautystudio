@@ -454,7 +454,7 @@ body {
 /* ---------- Services: vertical scroll, horizontal travel ---------- */
 
 .svc {
-  height: 540svh;
+  height: 600svh;
 }
 .svc-frame {
   position: sticky;
@@ -489,7 +489,8 @@ body {
   border-radius: 4px;
 }
 .svc-card .clip video {
-  transform: scale(1.12) translateX(calc((var(--p) - var(--at)) * -12%));
+  /* --z is each clip's own zoom (to crop letterboxing); the drift sits on top */
+  transform: scale(calc(1.12 * var(--z, 1))) translateX(calc((var(--p) - var(--at)) * -12%));
 }
 
 /* ---------- Prices: a swatch grows into the menu ---------- */

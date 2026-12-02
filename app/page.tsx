@@ -308,7 +308,7 @@ function About() {
 /* ---------- Marquee ---------- */
 
 function Marquee() {
-  const words = ["Knotless braids", "Miracle knotless", "Boho knotless", "Stitch braids", "Box braids", "Bora braids", "Highland twist", "Lashes", "Makeup", "Waxing"];
+  const words = ["Knotless braids", "Miracle knotless", "Boho knotless", "Stitch braids", "Box braids", "Bora braids", "Men's braids", "Highland twist", "Lashes", "Makeup", "Waxing"];
   const row = (
     <span className="flex shrink-0 items-center">
       {words.map((w) => (

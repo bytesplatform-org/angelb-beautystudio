@@ -37,6 +37,14 @@ export const services: {
     href: "/services/braiding",
   },
   {
+    name: "Men's braiding",
+    line: "Cornrows, stitch braids and freestyle designs for men.",
+    video: "mens-braids-tiktok",
+    position: "center",
+    zoom: 1.15,
+    href: "/services/mens-braiding",
+  },
+  {
     name: "Makeup",
     line: "Subtle or bold, for brides, events, photoshoots and everyday polish.",
     video: "makeup-tiktok",
@@ -128,6 +136,7 @@ export const hours: [string, string][] = [
 
 export const bookable = [
   ...braidServices.map((b) => b.name),
+  "Men's braids",
   "Makeup",
   "3D lashes",
   "Beauty transformation",
@@ -145,6 +154,7 @@ export const bookable = [
 // One page per service (to be built). Paths match the slugs on her current site.
 export const servicePages: { name: string; href: string }[] = [
   { name: "Braiding", href: "/services/braiding" },
+  { name: "Men's Braiding", href: "/services/mens-braiding" },
   { name: "Makeup Artistry", href: "/services/makeup-artistry" },
   { name: "3D Lash Design", href: "/services/3d-lash-design" },
   { name: "Beauty Transformations", href: "/services/beauty-transformations" },

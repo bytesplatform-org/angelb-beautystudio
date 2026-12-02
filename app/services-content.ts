@@ -40,6 +40,32 @@ export const servicesContent: ServiceContent[] = [
     whatsappText: "Hi Angel, I'd like to book braids.",
   },
   {
+    // New service: no page on her old site, so this text needs Angel's review; prices to come
+    slug: "mens-braiding",
+    name: "Men's Braiding",
+    headline: "Clean, sharp braids for men",
+    lead: "Cornrows, stitch braids, box braids and freestyle designs, neat and built to last.",
+    personalTitle: "A more personal way to wear your braids",
+    paragraphs: [
+      "We start by talking through the style you want, your hair length, and how long you want it to last. I map out clean parts and patterns that suit your head shape, whether you want simple straight-backs or a detailed freestyle design.",
+      "Every braid is done with care for your scalp and edges, so your style stays neat and comfortable. You leave with simple tips to keep it fresh between appointments.",
+    ],
+    idealFor: [
+      "Men wanting neat, low-maintenance protective styles",
+      "Clean straight-back cornrows or stitch braids",
+      "Custom freestyle patterns and designs",
+      "Fresh braids for events, photos or everyday wear",
+    ],
+    steps: [
+      ["Consultation", "We go over the style, parts and pattern you want."],
+      ["Braiding session", "Clean parting and neat braids, done with care."],
+      ["Aftercare", "Simple tips to keep your braids fresh."],
+    ],
+    clips: [{ id: "mens-braids-tiktok", label: "Men's braids by Angel", position: "center", zoom: 1.6 }],
+    bookLabel: "Book your braids",
+    whatsappText: "Hi Angel, I'd like to book men's braids.",
+  },
+  {
     slug: "makeup-artistry",
     name: "Makeup Artistry",
     headline: "Enhance your natural beauty with professional makeup",
