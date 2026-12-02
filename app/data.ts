@@ -15,12 +15,9 @@ export const WEB3FORMS_KEY = "12649586-088b-4e0a-a94b-07bec4495c70";
 export const INSTAGRAM = "https://instagram.com/angelb_beautystudio";
 export const TIKTOK = "https://www.tiktok.com/@angelb_beautystudio0";
 
-// Angel's own braid videos, shown in the braid showcase, the services carousel and the Braiding hero
-export const braidClips = [
-  { id: "3HK2GZ72M6V56HD8FPQCNZTTJ9", label: "Stitch braids", position: "center 35%" },
-  { id: "5EWKW492NJGF5CWYCWHQ7N4NM8", label: "Boho braids", position: "center 30%" },
-  { id: "2VHSSP6WEP09XFTKYNSEM75194", label: "The finished look", position: "center 20%" },
-];
+// Angel's braid video (from her TikTok), used everywhere braids are shown:
+// the homepage braid arch, the services carousel and the Braiding page hero
+export const braidVideo = { id: "braids-tiktok", label: "Knotless braids by Angel", position: "center 40%" };
 
 export const services: {
   name: string;
@@ -35,7 +32,7 @@ export const services: {
   {
     name: "Braiding",
     line: "Knotless, miracle knotless, boho, stitch, box, Bora and more: 22 styles in all.",
-    video: "5EWKW492NJGF5CWYCWHQ7N4NM8",
+    video: "braids-tiktok",
     position: "center 30%",
     href: "/services/braiding",
   },

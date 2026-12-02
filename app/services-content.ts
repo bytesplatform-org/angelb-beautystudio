@@ -35,7 +35,7 @@ export const servicesContent: ServiceContent[] = [
     paragraphs: [],
     idealFor: [],
     steps: [],
-    clips: [{ id: "5EWKW492NJGF5CWYCWHQ7N4NM8", label: "Boho braids by Angel", position: "center 30%" }],
+    clips: [{ id: "braids-tiktok", label: "Knotless braids by Angel", position: "center 40%" }],
     bookLabel: "Book your braids",
     whatsappText: "Hi Angel, I'd like to book braids.",
   },

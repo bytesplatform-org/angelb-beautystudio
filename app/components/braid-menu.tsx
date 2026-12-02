@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { CSSProperties } from "react";
 import { braidDuration, braidPrice, type BraidService } from "../braids";
 import { WHATSAPP } from "../data";
@@ -18,25 +17,10 @@ export function BraidMeta({ b, className = "" }: { b: BraidService; className?: 
   );
 }
 
-function Photo({ b, sizes }: { b: BraidService; sizes: string }) {
-  if (b.image) {
-    return <Image src={b.image} alt={b.name} fill sizes={sizes} className="object-cover" />;
-  }
-  // No photo for this style: a quiet camel panel with the name
-  return (
-    <span className="absolute inset-0 grid place-items-center bg-camel p-6 text-center">
-      <span className="caps text-[28px] leading-tight text-char/70">{b.name}</span>
-    </span>
-  );
-}
-
-/** Full card for the Braiding page: photo, price, duration, deposit, description, book button. */
+/** Full card for the Braiding page: price, duration, deposit, description, book button. */
 export function BraidCard({ b, i = 0 }: { b: BraidService; i?: number }) {
   return (
     <article className="r flex flex-col overflow-hidden rounded-2xl border border-char/10 bg-paper" style={v({ "--i": i % 3 })}>
-      <div className="relative aspect-[4/5] overflow-hidden bg-camel-deep">
-        <Photo b={b} sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 90vw" />
-      </div>
       <div className="flex flex-1 flex-col p-6 md:p-7">
         <div className="flex items-start justify-between gap-4">
           <h3 className="caps text-[26px] leading-[1.05]">{b.name}</h3>
@@ -76,19 +60,12 @@ export function BraidCard({ b, i = 0 }: { b: BraidService; i?: number }) {
   );
 }
 
-/** Compact price list: thumbnail, name, duration and deposit, price. */
+/** Compact price list: name, duration and deposit, price. */
 export function BraidPriceList({ items }: { items: BraidService[] }) {
   return (
     <ul className="border-t border-char/15">
       {items.map((b) => (
-        <li key={b.slug} className="flex items-center gap-4 border-b border-char/15 py-4">
-          <span className="relative size-14 shrink-0 overflow-hidden rounded-t-full rounded-b-lg bg-camel-deep">
-            {b.image ? (
-              <Image src={b.image} alt="" fill sizes="56px" className="object-cover" />
-            ) : (
-              <span className="absolute inset-0 bg-camel" />
-            )}
-          </span>
+        <li key={b.slug} className="flex items-center gap-4 border-b border-char/15 py-5">
           <div className="min-w-0 flex-1">
             <p className="caps text-[clamp(19px,1.7vw,24px)] leading-tight">{b.name}</p>
             <BraidMeta b={b} className="mt-1" />

@@ -6,7 +6,6 @@ import { Clip, Reveal, Scene, SmoothScroll } from "./components/motion";
 import { SiteHeader } from "./components/site-header";
 import { SiteFooter } from "./components/site-footer";
 import { FloatingBook } from "./components/floating-book";
-import { BraidShowcase } from "./components/braid-showcase";
 import { BraidPriceList } from "./components/braid-menu";
 import { braidPrice, braidServices, braidsFrom, getBraid } from "./braids";
 import {
@@ -16,7 +15,7 @@ import {
   PHONE_TEL,
   WHATSAPP,
   WHATSAPP_BRAIDS,
-  braidClips,
+  braidVideo,
   bookable,
   hours,
   prices,
@@ -213,7 +212,12 @@ function Braids() {
           </div>
 
           <div className="r md:sticky md:top-28 md:col-start-2 md:row-span-2 md:row-start-1" style={v({ "--i": 1 })}>
-            <BraidShowcase clips={braidClips} />
+            <Clip
+              id={braidVideo.id}
+              label={braidVideo.label}
+              position={braidVideo.position}
+              className="aspect-[4/5] max-h-[72svh] w-full rounded-t-[999px] rounded-b-2xl"
+            />
           </div>
 
           <div className="r" style={v({ "--i": 2 })}>
