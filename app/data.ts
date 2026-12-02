@@ -67,8 +67,8 @@ export const services: {
   {
     name: "Hair treatments",
     line: "Relaxers, perms and color, tailored to your hair.",
-    video: "2V2GWY576D5G7EK2FV7XBG43MD",
-    position: "15% 40%",
+    video: "hair-tiktok",
+    position: "center 40%",
     href: "/services/hair-treatments",
   },
   {

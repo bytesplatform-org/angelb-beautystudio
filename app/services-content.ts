@@ -137,7 +137,7 @@ export const servicesContent: ServiceContent[] = [
       ["Treatment", "Your relaxer, perm or color, applied and processed with care for your hair and scalp."],
       ["Finish and care", "I cleanse, condition, style, and explain simple maintenance."],
     ],
-    clips: [{ id: "2V2GWY576D5G7EK2FV7XBG43MD", label: "Angel's studio", position: "15% 40%" }],
+    clips: [{ id: "hair-tiktok", label: "A hair relaxer at AngelB Beauty Studio", position: "center 40%" }],
     sections: [
       {
         name: "Hair relaxer",
